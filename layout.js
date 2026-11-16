@@ -161,10 +161,22 @@
       authScript.defer = true;
       document.head.appendChild(authScript);
     }
+    if (!document.querySelector('script[src*="meta-pixel.js"]')) {
+      var pixelScript = document.createElement('script');
+      pixelScript.src = 'meta-pixel.js';
+      pixelScript.defer = true;
+      document.head.appendChild(pixelScript);
+    }
   } else if (part === 'footer') {
     // FASE 2: Inyección Below-the-fold diferida
     if (s && !document.querySelector('.footer')) {
       s.insertAdjacentHTML('beforebegin', footer + fabWhatsApp);
+    }
+    if (!document.querySelector('script[src*="meta-pixel.js"]')) {
+      var pixelScriptFooter = document.createElement('script');
+      pixelScriptFooter.src = 'meta-pixel.js';
+      pixelScriptFooter.defer = true;
+      document.head.appendChild(pixelScriptFooter);
     }
   }
 
