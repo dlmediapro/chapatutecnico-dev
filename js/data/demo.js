@@ -243,12 +243,11 @@
   // Tienda Chapa (dropshipping): un proveedor aliado despacha; por eso la entrega es de 2–5 días hábiles.
   var PRODUCTOS = [
     { id: 'prod-taladro-dewalt', nombre: 'Taladro Percutor DWD024K', marca: 'DeWalt', categoria: 'electricas', categoriaLabel: 'Herramientas eléctricas', precio: 279.90, imagen: 'assets/img/productos/taladro.webp', galeria: ['assets/img/productos/taladro.webp', 'assets/img/productos/taladro_thumb_2.webp', 'assets/img/productos/taladro_thumb_3.webp', 'assets/img/productos/taladro_thumb_4.webp'], instalacion: 'carpinteria', descripcion: 'Taladro percutor de 1/2" y 650 W con velocidad variable y mandril metálico. Ideal para concreto, madera y metal.', garantia: '3 años' },
-    { id: 'prod-wincha-truper', nombre: 'Wincha contra impactos 8 m', marca: 'Truper', categoria: 'medicion', categoriaLabel: 'Medición', precio: 39.90, imagen: 'assets/img/productos/wincha.webp', instalacion: null, descripcion: 'Cinta de 8 m con carcasa reforzada contra caídas y freno de seguridad.', garantia: '1 año' },
+    { id: 'prod-set-brocas', nombre: 'Set de brocas y puntas 100 piezas', marca: 'Truper', categoria: 'accesorios', categoriaLabel: 'Accesorios', precio: 119.90, imagen: 'assets/img/productos/set_brocas.webp', instalacion: null, descripcion: 'Maletín con brocas para concreto, madera y metal, puntas de atornillar y dados. Compatible con taladros de 3/8" y 1/2".', garantia: '1 año' },
     { id: 'prod-tablero-12polos', nombre: 'Tablero adosable 12 polos', marca: 'Schneider Electric', categoria: 'tableros', categoriaLabel: 'Material eléctrico', precio: 384.90, imagen: 'assets/img/productos/tablero.webp', instalacion: 'electricidad', descripcion: 'Tablero de plástico para 12 interruptores termomagnéticos, con tapa y riel DIN.', garantia: '2 años' },
     { id: 'prod-martillo-barnizado', nombre: 'Martillo barnizado 29 mm', marca: 'Stanley', categoria: 'manuales', categoriaLabel: 'Herramientas manuales', precio: 51.90, imagen: 'assets/img/productos/martillo.webp', instalacion: null, descripcion: 'Martillo de uña con mango de madera barnizada y cabeza forjada.', garantia: '1 año' },
-    { id: 'prod-arco-acero', nombre: 'Arco de sierra de acero', marca: 'Montarez', categoria: 'manuales', categoriaLabel: 'Herramientas manuales', precio: 79.90, imagen: 'assets/img/productos/arco_acero.webp', instalacion: null, descripcion: 'Arco de sierra con tensor rápido y hoja bimetálica de 12".', garantia: '1 año' },
-    { id: 'prod-sierra-circular', nombre: 'Sierra circular 1400 W', marca: 'Bosch', categoria: 'electricas', categoriaLabel: 'Herramientas eléctricas', precio: 379.90, imagen: 'assets/img/productos/sierra.webp', instalacion: 'carpinteria', descripcion: 'Sierra circular de 7 1/4" con guía paralela y ajuste de profundidad.', garantia: '2 años' },
-    { id: 'prod-caja-herramientas', nombre: 'Caja de herramientas 3 niveles', marca: 'Tactix', categoria: 'organizadores', categoriaLabel: 'Organizadores', precio: 199.90, imagen: 'assets/img/productos/caja_herramientas.webp', instalacion: null, descripcion: 'Caja metálica con 3 bandejas desplegables y cierre con candado.', garantia: '1 año' },
+    { id: 'prod-arco-acero', nombre: 'Arco de sierra de acero', marca: 'Montarez', categoria: 'manuales', categoriaLabel: 'Herramientas manuales', precio: 79.90, imagen: 'assets/img/productos/arco_sierra.webp', instalacion: null, descripcion: 'Arco de sierra con tensor rápido y hoja bimetálica de 12".', garantia: '1 año' },
+    { id: 'prod-sierra-circular', nombre: 'Sierra circular 1400 W', marca: 'Bosch', categoria: 'electricas', categoriaLabel: 'Herramientas eléctricas', precio: 379.90, imagen: 'assets/img/productos/sierra_circular.webp', instalacion: 'carpinteria', descripcion: 'Sierra circular de 7 1/4" con guía paralela y ajuste de profundidad.', garantia: '2 años' },
     { id: 'prod-cinturon-16bolsillos', nombre: 'Cinturón porta herramientas', marca: 'DeWalt', categoria: 'organizadores', categoriaLabel: 'Organizadores', precio: 89.90, imagen: 'assets/img/productos/cinturon.webp', instalacion: null, descripcion: 'Cinturón ajustable de 16 bolsillos con porta martillo.', garantia: '1 año' },
     { id: 'prod-kit-herramientas', nombre: 'Kit de herramientas manuales', marca: 'Workpro', categoria: 'kits', categoriaLabel: 'Kits', precio: 139.90, imagen: 'assets/img/productos/kit_herramientas.webp', instalacion: null, descripcion: 'Maletín con llaves, dados, destornilladores y alicates para el hogar.', garantia: '1 año' }
   ];
@@ -284,4 +283,19 @@
     },
     soles: function (n) { return 'S/ ' + Number(n || 0).toFixed(2); }
   };
+
+  // Carritos guardados antes de un cambio de catálogo: se quitan los productos
+  // que ya no existen y se actualizan nombre, precio y foto de los que siguen.
+  try {
+    var raw = window.localStorage.getItem('chapa_cart');
+    if (raw) {
+      var cart = JSON.parse(raw) || [];
+      var limpio = cart.filter(function (it) { return it && byId(PRODUCTOS, it.id); }).map(function (it) {
+        var p = byId(PRODUCTOS, it.id);
+        it.nombre = p.nombre; it.marca = p.marca; it.precio = p.precio; it.imagen = p.imagen;
+        return it;
+      });
+      if (JSON.stringify(limpio) !== raw) window.localStorage.setItem('chapa_cart', JSON.stringify(limpio));
+    }
+  } catch (_) { /* sin localStorage: no hay nada que limpiar */ }
 })(window);
