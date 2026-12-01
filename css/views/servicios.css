@@ -367,4 +367,7 @@
 .trust-pillar-link:focus-visible {
   color: var(--white);
 }
-
+
+
+/* Fase 3: títulos sin mayúsculas forzadas */
+.servicios-title, .trust-pillar-title, .servicios-why-title { text-transform: none; letter-spacing: normal; }

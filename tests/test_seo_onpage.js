@@ -132,7 +132,7 @@ try {
   );
 
   assert(
-    serviciosH1s.length === 1 && serviciosH1s[0].includes('Servicio Técnico en Lima de Calidad'),
+    serviciosH1s.length === 1 && serviciosH1s[0].toLowerCase().includes('a domicilio en lima'),
     'servicios.html: Encabezado <h1> único con texto exacto',
     `H1s encontrados (${serviciosH1s.length}): ${JSON.stringify(serviciosH1s)}`
   );

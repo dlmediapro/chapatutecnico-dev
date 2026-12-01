@@ -127,3 +127,16 @@ Detalle completo de cada caso: [use-cases.md](use-cases.md) · Todos los diagram
 | El servidor local ya no se cae si un archivo cambia mientras se sirve | `dev-server.js` | — |
 
 **Pendiente para la Fase 3:** en escritorio, el bloque del logo y las redes del footer pasa a una segunda fila (ahora hay una columna más).
+
+## 11. Estado — Fase 3 implementada (01/12/2026)
+
+| Decisión | Dónde | Principio |
+|---|---|---|
+| Un solo color para la acción principal (verde marca + texto oscuro, 8,9 : 1) en 8 componentes de 6 hojas | `flujo.css`, `tecnicos.css`, `electricidad.css`, `carrito.css`, `tienda.css`, `solicitud.css` | Consistencia (Nielsen #4), WCAG 1.4.3 |
+| Naranja reservado a Emergencia 24/7 (el servicio y el carrito lo usaban como botón principal) | mismas hojas | Von Restorff |
+| Tokens globales de color, espacio, bordes y tipografía | `styles.css` | Sistema de diseño |
+| Títulos en minúsculas normales (13 títulos corregidos) | 6 hojas de `css/views/` + 7 HTML | Legibilidad, consistencia |
+| Formularios heredan la fuente; el `<code>` del cupón ya no usa monospace | `styles.css` | Consistencia tipográfica |
+| Footer en una fila en escritorio y en columnas en celular | `styles.css` | Proximidad (Gestalt) |
+| Se elimina `views.css` (244 KB sin uso) y la carpeta vacía `temp_pa3/` | — | Mantenibilidad |
+| Reglas del sistema documentadas | `DESIGN.md` §9 | Sustentación |

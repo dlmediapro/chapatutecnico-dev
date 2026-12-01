@@ -174,10 +174,11 @@
 }
 
 .filter-chip.active {
-  background: #00e599;
-  border-color: #00e599;
-  color: #08233b;
+  border-
   font-weight: 700;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-color: var(--color-primary);
 }
 
 .filter-chip-status {
@@ -185,9 +186,10 @@
 }
 
 .filter-chip-status.active {
-  background: #ff9900;
-  border-color: #ff9900;
-  color: #08233b;
+  border-;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-color: var(--color-primary);
 }
 
 /* Grilla de Técnicos (Figma 2x2 - 12 columnas) */
@@ -450,8 +452,6 @@
   min-height: 44px;
   padding: 0 20px;
   border-radius: 8px;
-  background: #288133;
-  color: #ffffff;
   font-family: 'Raleway', sans-serif;
   font-size: 14px;
   font-weight: 700;
@@ -459,8 +459,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(40, 129, 51, 0.3);
   transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: var(--shadow-primary);
 }
 
 .btn-tecnico-contratar:hover,
@@ -600,3 +602,9 @@
   .tecnico-actions { display: grid; grid-template-columns: 1fr 1fr; }
   .tecnico-actions a { justify-content: center; min-height: 48px; }
 }
+
+/* Fase 3: hover único de la acción principal */
+.btn-tecnico-contratar:hover { background: var(--color-primary-hover); color: var(--color-on-primary); }
+
+/* Fase 3: títulos sin mayúsculas forzadas */
+.tecnicos-page-title { text-transform: none; letter-spacing: normal; }
