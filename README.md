@@ -6,8 +6,8 @@ Plataforma digital para la contratación rápida, segura y transparente de técn
 
 ## 🔗 Enlaces Clave
 
-- **📦 Repositorio Oficial Activo:** [https://github.com/dlmediapro/chapatutecnico](https://github.com/dlmediapro/chapatutecnico)
-- **🌐 Sitio en Vivo (GitHub Pages - V2):** [https://dlmediapro.github.io/chapatutecnico/](https://dlmediapro.github.io/chapatutecnico/)
+- **📦 Repositorio Oficial Activo:** [https://github.com/dlmediapro/chapatutecnico-dev](https://github.com/dlmediapro/chapatutecnico-dev)
+- **🌐 Sitio en Vivo (GitHub Pages - V2):** [https://dlmediapro.github.io/chapatutecnico-dev/](https://dlmediapro.github.io/chapatutecnico-dev/)
 - **🎨 Diseño en Figma (Fuente de Diseño):** [CHAPA-TU-TECNICO en Figma](https://www.figma.com/design/qg00MT4SVQUrHSM8c58jFt/CHAPA-TU-TECNICO?m=auto&t=UcRT9b8HSTMI72Ax-1)
 - **🏛️ Repositorio Histórico V1 (Respaldo Congelado):** [https://github.com/Cela2508/chapatutecnico](https://github.com/Cela2508/chapatutecnico)
 - **📐 Arquitectura y Tokens:** Ver [`DESIGN.md`](DESIGN.md)
