@@ -157,3 +157,10 @@ Auditoría propia en el navegador (contraste calculado, nombres accesibles, etiq
 | **2.3.3 Movimiento** | Solo algunas animaciones respetaban `prefers-reduced-motion` | Regla global |
 
 **Límites honestos de esta auditoría:** no se pudo usar axe-core (el permiso para cargar scripts externos fue denegado), así que la medición es propia. Falta una prueba con lector de pantalla real (NVDA o VoiceOver), que es parte de la Fase 5.
+
+## 13. Estado — Fase 5: validación (01/12/2026)
+
+- **Reevaluación heurística:** de **4/10 a 9/10**, con evidencia por heurística → [validacion.md](validacion.md).
+- **Arreglos encontrados al reevaluar:** "Deshacer" al eliminar del carrito (Nielsen #3) y buscador con sinónimos de oficios y problemas ("gasfitero", "se fue la luz", "me quedé afuera") (Nielsen #2).
+- **Plan de prueba con 5 usuarios y 6 tareas** con SEQ y SUS → [prueba-usuarios.md](prueba-usuarios.md).
+- **Guion de sustentación** de 5 minutos, 10 decisiones y preguntas del jurado → [sustentacion.md](sustentacion.md).

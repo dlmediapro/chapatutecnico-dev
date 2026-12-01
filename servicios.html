@@ -397,17 +397,37 @@ document.addEventListener('DOMContentLoaded', () => {
     const noMatch = document.getElementById('no-services-match');
     const btnReset = document.getElementById('btn-reset-search');
 
+    // La gente busca por oficio o por problema ("gasfitero", "fuga", "se fue la luz"), no por el nombre del rubro.
+    const norm = (s) => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const SINONIMOS = {
+        'electricidad': 'electricista luz corto cortocircuito tablero enchufe tomacorriente llave termica foco iluminacion led pozo tierra',
+        'gasfiteria': 'gasfitero plomero plomeria fuga agua atoro desague cano grifo inodoro terma ducha',
+        'carpinteria': 'carpintero madera mueble puerta closet repostero armado',
+        'cerrajeria': 'cerrajero chapa llave cerradura puerta abrir me quede afuera',
+        'vidrieria': 'vidriero vidrio ventana mampara espejo cristal',
+        'informatica': 'computadora pc laptop wifi red internet sistemas tecnico de computo',
+        'pintura': 'pintor pintar pared fachada empaste',
+        'linea blanca': 'lavadora refrigeradora refri secadora cocina electrodomestico',
+        'albanileria': 'albanil obra muro mayolica piso remodelacion construccion',
+        'drywall': 'tabique falso techo division',
+        'camaras de seguridad cctv': 'camara camaras cctv seguridad videovigilancia alarma videoportero',
+        'climatizacion': 'aire acondicionado split frio calor ventilacion'
+    };
+
     function filterServices(query) {
-        const term = (query || '').trim().toLowerCase();
+        const term = norm(query).trim();
         let visibleCount = 0;
 
         cards.forEach(card => {
-            const title = (card.getAttribute('data-title') || '').toLowerCase();
-            const category = (card.getAttribute('data-category') || '').toLowerCase();
-            const textContent = card.innerText.toLowerCase();
+            const title = norm(card.getAttribute('data-title'));
+            const category = norm(card.getAttribute('data-category'));
+            const textContent = norm(card.innerText);
+            const sinonimos = SINONIMOS[title] || '';
 
-            // Búsqueda inteligente: coincide con título, categoría o texto interno
-            const matches = !term || title.includes(term) || category.includes(term) || textContent.includes(term);
+            // Coincide con el rubro, la categoría, el texto de la tarjeta o los sinónimos (oficio y problemas frecuentes)
+            const palabras = term.split(/\s+/).filter(w => w.length > 2);
+            const matches = !term || [title, category, textContent, sinonimos].some(t => t.includes(term)) ||
+                (palabras.length > 0 && palabras.some(w => sinonimos.split(' ').some(s => s.startsWith(w) || w.startsWith(s) && s.length > 3)));
 
             if (matches) {
                 card.classList.remove('is-hidden');

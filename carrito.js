@@ -179,7 +179,23 @@
   }
 
   // Notificador accesible Toast
-  function showToast(mensaje, tipo) {
+  // Toast con acción opcional (p. ej. "Deshacer"): deshacer es mejor que pedir confirmación (Nielsen #3).
+  function showToastAccion(mensaje, etiqueta, accion) {
+    showToast(mensaje, 'success', 6000);
+    var toast = document.getElementById('chapa-toast');
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chapa-toast-accion';
+    b.textContent = etiqueta;
+    b.addEventListener('click', function () {
+      accion();
+      toast.className = 'chapa-toast';
+    });
+    toast.appendChild(document.createTextNode(' '));
+    toast.appendChild(b);
+  }
+
+  function showToast(mensaje, tipo, duracion) {
     var toast = document.getElementById('chapa-toast');
     if (!toast) {
       toast = document.createElement('div');
@@ -194,7 +210,7 @@
     clearTimeout(toast._timeout);
     toast._timeout = setTimeout(function () {
       toast.className = 'chapa-toast';
-    }, 3200);
+    }, duracion || 3200);
   }
 
   // Anunciador accesible para lectores de pantalla
@@ -421,15 +437,25 @@
         cart.splice(itemIndex, 1);
         saveCart(cart);
         renderCart();
-        showToast('"' + itemEliminado.nombre + '" eliminado del carrito', 'success');
-        announceSR(itemEliminado.nombre + ' eliminado del carrito');
+        avisarEliminado(itemEliminado, itemIndex);
       }, 240);
     } else {
       cart.splice(itemIndex, 1);
       saveCart(cart);
       renderCart();
-      showToast('"' + itemEliminado.nombre + '" eliminado del carrito', 'success');
+      avisarEliminado(itemEliminado, itemIndex);
     }
+  }
+
+  function avisarEliminado(item, posicion) {
+    announceSR(item.nombre + ' eliminado del carrito. Puedes deshacerlo.');
+    showToastAccion('"' + item.nombre + '" eliminado del carrito.', 'Deshacer', function () {
+      var c = getCart();
+      c.splice(Math.min(posicion, c.length), 0, item);
+      saveCart(c);
+      renderCart();
+      announceSR(item.nombre + ' volvió al carrito');
+    });
   }
 
   // Agregar producto desde la cuadrícula de Venta Cruzada (Frame 1331:265)
