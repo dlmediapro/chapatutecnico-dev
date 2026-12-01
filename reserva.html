@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#061829">
+    <title>Paso 3 · Confirma y paga | Chapa Tu Técnico</title>
+    <meta name="description" content="Confirma tu reserva y paga protegido: el técnico recibe el pago cuando confirmas que el trabajo quedó bien.">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/webp" href="img/logo.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/views/solicitud.css">
+    <link rel="stylesheet" href="css/views/flujo.css">
+</head>
+
+<body class="theme-dark consulta-page flow-page" data-page="reserva">
+
+    <header class="consulta-header" role="banner">
+        <div class="consulta-header-container">
+            <a href="index.html" class="consulta-brand" aria-label="Chapa Tu Técnico: ir al inicio">
+                <img src="img/logo.webp" alt="" class="consulta-brand-logo" width="46" height="40">
+                <div class="consulta-brand-text"><span class="brand-top">CHAPA TU</span><span class="brand-bottom">TÉCNICO</span></div>
+            </a>
+            <div class="consulta-session-pill" role="group" aria-label="Sesión actual">
+                <div class="session-avatar-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
+                <div class="session-user-details">
+                    <strong class="session-user-name" data-session-name>María González</strong>
+                    <span class="session-user-meta" data-session-meta>Santiago de Surco · Cliente verificado</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="flow-main">
+        <div class="flow-container">
+            <nav class="consulta-back-nav" aria-label="Volver">
+                <a href="chat.html" class="btn-volver-especialistas"><span class="back-arrow" aria-hidden="true">←</span><span>Volver a la cotización</span></a>
+            </nav>
+
+            <nav data-stepper="3"></nav>
+
+            <h1 class="flow-title">Confirma y paga</h1>
+            <p class="flow-subtitle">Revisa los datos de la visita y elige cómo pagar.</p>
+
+            <form id="form-reserva" class="flow-stack" novalidate>
+                <section class="flow-card" aria-labelledby="res-resumen-title">
+                    <h2 class="flow-section-title" id="res-resumen-title">Resumen</h2>
+                    <div class="flow-tech" style="margin-bottom:16px">
+                        <img class="flow-avatar" id="res-avatar" src="img/tecnicos/avatar/roberto-rojas.webp" alt="" width="56" height="56">
+                        <div>
+                            <div class="flow-tech-name" id="res-tecnico">Roberto Rojas</div>
+                            <div class="flow-tech-meta" id="res-tecnico-meta">Maestro electricista · ★ 4.5</div>
+                        </div>
+                    </div>
+                    <dl class="flow-summary">
+                        <div class="flow-summary-row"><dt>Servicio</dt><dd id="res-servicio">Electricidad · Cortocircuito</dd></div>
+                        <div class="flow-summary-row"><dt>Cuándo</dt><dd id="res-cuando">Hoy, en 25 a 35 min</dd></div>
+                        <div class="flow-summary-row"><dt>Dirección</dt><dd id="res-direccion">Av. Primavera 1250, Santiago de Surco</dd></div>
+                        <div class="flow-summary-row"><dt>Código</dt><dd id="res-codigo">CTT-804</dd></div>
+                    </dl>
+                    <div class="flow-total">
+                        <span class="flow-total-label">Total</span>
+                        <span class="flow-total-amount" id="res-total">S/ 85.00</span>
+                    </div>
+                </section>
+
+                <section class="flow-card" aria-labelledby="res-pago-title">
+                    <h2 class="flow-section-title" id="res-pago-title">¿Cómo quieres pagar?</h2>
+                    <fieldset class="pay-options">
+                        <legend class="sr-only">Método de pago</legend>
+                        <label class="pay-option"><input type="radio" name="metodo" value="yape" checked>
+                            <span class="pay-option-card"><img src="img/pago-yape.svg" alt="" width="28" height="28"><span>Yape<span class="pay-option-sub">Pago protegido</span></span></span></label>
+                        <label class="pay-option"><input type="radio" name="metodo" value="plin">
+                            <span class="pay-option-card"><img src="img/pago-plin.svg" alt="" width="28" height="28"><span>Plin<span class="pay-option-sub">Pago protegido</span></span></span></label>
+                        <label class="pay-option"><input type="radio" name="metodo" value="tarjeta">
+                            <span class="pay-option-card"><span class="pay-option-icon" aria-hidden="true">💳</span><span>Tarjeta<span class="pay-option-sub">Visa · Mastercard</span></span></span></label>
+                        <label class="pay-option"><input type="radio" name="metodo" value="efectivo">
+                            <span class="pay-option-card"><span class="pay-option-icon" aria-hidden="true">💵</span><span>Efectivo<span class="pay-option-sub">Al terminar el trabajo</span></span></span></label>
+                    </fieldset>
+
+                    <!-- Yape / Plin -->
+                    <div class="pay-panel" id="panel-billetera">
+                        <div class="pay-only-desktop">
+                            <div class="pay-qr-wrap">
+                                <img class="pay-qr" src="img/pago/qr-demo.svg" alt="Código QR de pago de demostración" width="168" height="168">
+                                <div>
+                                    <p class="flow-tech-name" style="margin-bottom:8px">Escanea con tu celular</p>
+                                    <ol class="pay-steps">
+                                        <li>Abre <span data-billetera>Yape</span> en tu celular.</li>
+                                        <li>Escanea este código.</li>
+                                        <li>Paga <strong data-monto>S/ 85.00</strong> y vuelve aquí.</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pay-only-mobile">
+                            <p class="flow-tech-name" style="margin-bottom:6px">Paga desde tu app <span data-billetera>Yape</span></p>
+                            <p class="flow-small">Como estás en el celular, no necesitas escanear: copia el número y el monto, y paga en tu app.</p>
+                            <div class="pay-copy"><span>Número<br><strong id="res-numero">987 654 321</strong></span><button type="button" data-copy="numero">Copiar</button></div>
+                            <div class="pay-copy"><span>Monto<br><strong data-monto>S/ 85.00</strong></span><button type="button" data-copy="monto">Copiar</button></div>
+                            <p class="flow-small" style="margin-top:10px">A nombre de <strong>Chapa Tu Técnico S.A.C.</strong> ·
+                                <a href="img/pago/qr-demo.svg" download="qr-chapa-tu-tecnico.svg" class="flow-link" style="display:inline;min-height:0">o guarda el QR y súbelo desde tu galería</a></p>
+                        </div>
+                        <p class="pay-demo-note">Demo: este QR y este número son de prueba. No se cobra nada.</p>
+                    </div>
+
+                    <!-- Tarjeta -->
+                    <div class="pay-panel" id="panel-tarjeta" hidden>
+                        <div class="pay-card-fields">
+                            <div class="flow-field"><label for="card-num">Número de tarjeta</label><input class="flow-input" id="card-num" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" maxlength="19" aria-describedby="card-num-err"><span class="flow-error" id="card-num-err"></span></div>
+                            <div class="flow-grid-2">
+                                <div class="flow-field"><label for="card-exp">Vence (MM/AA)</label><input class="flow-input" id="card-exp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA" maxlength="5" aria-describedby="card-exp-err"><span class="flow-error" id="card-exp-err"></span></div>
+                                <div class="flow-field"><label for="card-cvv">CVV</label><input class="flow-input" id="card-cvv" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4" aria-describedby="card-cvv-err"><span class="flow-error" id="card-cvv-err"></span></div>
+                            </div>
+                        </div>
+                        <p class="pay-demo-note">Demo: no se procesa ningún pago real.</p>
+                    </div>
+
+                    <!-- Efectivo -->
+                    <div class="pay-panel" id="panel-efectivo" hidden>
+                        <p>Pagas <strong data-monto>S/ 85.00</strong> en efectivo a <span data-tecnico-corto>Roberto</span> cuando termine el trabajo. Ten el monto exacto, por favor.</p>
+                        <p class="flow-small" style="margin-top:6px">Con efectivo no aplica el pago protegido, pero sí la garantía de 30 días.</p>
+                    </div>
+                </section>
+
+                <div class="flow-shield" id="res-shield"><span class="flow-shield-icon" aria-hidden="true">🛡</span><span><strong>Pago protegido:</strong> <span data-tecnico-corto>Roberto</span> recibe tu pago recién cuando confirmes que el trabajo quedó bien. Si cancelas antes de que salga, te devolvemos todo.</span></div>
+
+                <p class="flow-error" id="res-error" role="alert"></p>
+                <button type="submit" class="flow-btn flow-btn-primary flow-btn-block" id="res-confirmar">Ya pagué S/ 85.00</button>
+                <p class="flow-small" style="text-align:center">Cancelación gratis antes de que el técnico salga.</p>
+            </form>
+        </div>
+    </main>
+
+    <script src="js/data/demo.js" defer></script>
+    <script src="js/flujo.js" defer></script>
+    <script src="js/reserva.js" defer></script>
+</body>
+
+</html>

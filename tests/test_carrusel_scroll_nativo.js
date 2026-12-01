@@ -65,18 +65,19 @@ assertTest(
 
 // 3. Vinculación condicional y segura
 assertTest(
-  'Electricidad vincula a lista-tecnicos.html en el carrusel',
-  indexHtml.includes('href="lista-tecnicos.html" class="hero-card" data-service="electricidad"'),
-  'La tarjeta de Electricidad no apunta a lista-tecnicos.html'
+  'Electricidad vincula a su página de servicio en el carrusel',
+  indexHtml.includes('href="servicio.html?tipo=electricidad" class="hero-card" data-service="electricidad"'),
+  'La tarjeta de Electricidad no apunta a servicio.html?tipo=electricidad'
 );
 
 assertTest(
-  'Servicios sin vista creada apuntan a 404.html en el carrusel hero',
-  indexHtml.includes('href="404.html" class="hero-card" data-service="blanca"') &&
-  indexHtml.includes('href="404.html" class="hero-card" data-service="gasfiteria"') &&
-  indexHtml.includes('href="404.html" class="hero-card" data-service="carpinteria"') &&
-  indexHtml.includes('href="404.html" class="hero-card" data-service="cerrajeria"'),
-  'Algún servicio no apunta a 404.html'
+  'Ningún servicio del carrusel hero termina en el 404',
+  indexHtml.includes('href="servicio.html?tipo=linea-blanca" class="hero-card" data-service="blanca"') &&
+  indexHtml.includes('href="servicio.html?tipo=gasfiteria" class="hero-card" data-service="gasfiteria"') &&
+  indexHtml.includes('href="servicio.html?tipo=carpinteria" class="hero-card" data-service="carpinteria"') &&
+  indexHtml.includes('href="servicio.html?tipo=cerrajeria" class="hero-card" data-service="cerrajeria"') &&
+  !indexHtml.includes('href="404.html"'),
+  'Algún servicio del carrusel apunta al 404'
 );
 
 assertTest(

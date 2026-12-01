@@ -762,8 +762,6 @@
   min-width: 180px;
   min-height: 48px;
   border-radius: 999px;
-  background-color: #ffffff;
-  color: #061829;
   font-family: 'Oswald', sans-serif;
   font-size: 18px;
   font-weight: 700;
@@ -774,7 +772,9 @@
   align-items: center;
   justify-content: center;
   transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: var(--shadow-primary);
 }
 
 .btn-producto-add-primary:hover {
@@ -1138,4 +1138,22 @@
     transform: none !important;
   }
 }
-
+
+/* Fase 1: ficha de producto por datos — envío honesto (dropshipping) y puente al servicio */
+.producto-envio-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.producto-envio-nota { font-size: 13px; color: #c9d4de; }
+.producto-detail-grid.sin-miniaturas { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.producto-instalacion { margin-top: 20px; padding: 16px; border-radius: 14px; border: 1px dashed rgba(83, 200, 247, 0.55); background: rgba(83, 200, 247, 0.06); }
+.producto-instalacion-title { font-weight: 800; margin-bottom: 4px; }
+.producto-instalacion-text { font-size: 14px; color: #c9d4de; margin-bottom: 12px; }
+.producto-instalacion-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 18px; border-radius: 999px; background: #53c8f7; color: #061b2e; font-weight: 800; text-decoration: none; }
+.producto-instalacion-btn:hover { background: #7dd6fa; }
+.tienda-intro { padding: 24px 0 8px; }
+.tienda-intro-title { font-family: var(--font-title, 'Oswald', sans-serif); font-weight: 600; font-size: clamp(1.8rem, 3.4vw, 2.4rem); line-height: 1.1; }
+.tienda-intro-sub { color: #c9d4de; font-size: 15px; margin-top: 4px; }
+
+/* Fase 3: hover único de la acción principal */
+.btn-producto-add-primary:hover { background: var(--color-primary-hover); color: var(--color-on-primary); }
+
+/* Fase 3: títulos sin mayúsculas forzadas */
+.producto-section-title { text-transform: none; letter-spacing: normal; }

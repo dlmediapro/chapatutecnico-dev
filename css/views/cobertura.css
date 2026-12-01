@@ -682,4 +682,7 @@
     padding: 10px 12px;
   }
 }
-
+
+
+/* Fase 3: títulos sin mayúsculas forzadas */
+.cobertura-title, .cobertura-section-title, .pedidos-section-title { text-transform: none; letter-spacing: normal; }

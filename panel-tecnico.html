@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08233b">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Panel del técnico | Chapa Tu Técnico</title>
+    <meta name="description" content="Panel de control interno para técnicos certificados de Chapa Tu Técnico: administración de solicitudes, calendario y métricas.">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="canonical" href="https://dlmediapro.github.io/chapatutecnico-dev/panel-tecnico.html">
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Perfil Profesional de Técnico | Chapa Tu Técnico">
+    <meta property="og:image" content="img/logo.webp">
+    <link rel="icon" type="image/webp" href="img/logo.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/views/perfil.css">
+    <script>
+    (function () {
+        try {
+            var p = JSON.parse(localStorage.getItem('ctt_profile') || 'null');
+            if (localStorage.getItem('ctt_is_authenticated') !== 'true' || !p || p.role !== 'tecnico') {
+                location.replace('login.html?rol=tecnico&motivo=' + encodeURIComponent('El panel es solo para técnicos: entra con "Soy técnico"'));
+            }
+        } catch (e) {}
+    })();
+    </script>
+</head>
+<body data-page="perfil" class="body-tech-dashboard">
+    <script src="layout.js" data-part="header" defer></script>
+
+    <div class="tech-layout-wrapper">
+        <aside class="tech-sidebar" aria-label="Navegación del técnico">
+            <nav class="tech-sidebar-menu">
+                <a href="index.html" class="sidebar-item" aria-label="Ir a inicio">
+                    <span class="sidebar-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></span>
+                    <span class="sidebar-text">INICIO</span>
+                </a>
+                <a href="solicitud.html" class="sidebar-item" aria-label="Ver solicitudes">
+                    <span class="sidebar-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg></span>
+                    <span class="sidebar-text">SOLICITUDES</span>
+                    <span class="sidebar-badge-count">1</span>
+                </a>
+                <a href="panel-tecnico.html" class="sidebar-item active" aria-current="page">
+                    <span class="sidebar-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg></span>
+                    <span class="sidebar-text">MI PERFIL</span>
+                </a>
+                <a href="#disponibilidad" class="sidebar-item" aria-label="Ver calendario de disponibilidad">
+                    <span class="sidebar-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 002 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg></span>
+                    <span class="sidebar-text">CALENDARIO</span>
+                </a>
+                <a href="mensajes.html" class="sidebar-item" aria-label="Ver mensajes">
+                    <span class="sidebar-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 12h-2v-2h2v2zm0-4h-2V6h2v4z"/></svg></span>
+                    <span class="sidebar-text">MENSAJE</span>
+                    <span class="sidebar-badge-count">1</span>
+                </a>
+                <button type="button" class="sidebar-item sidebar-btn-logout" id="btn-sidebar-logout" aria-label="Cerrar sesión de técnico">
+                    <span class="sidebar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg></span>
+                    <span class="sidebar-text">CERRAR SESION</span>
+                </button>
+            </nav>
+        </aside>
+
+        <main class="tech-main-content" role="main">
+            <!-- Saludo al técnico (dinámico) -->
+            <section class="tech-greeting-section" aria-labelledby="tech-greeting-title">
+                <div class="tech-helmet-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C7.58 2 4 5.58 4 10v2h16v-2c0-4.42-3.58-8-8-8zm-9 11v2c0 .55.45 1 1 1h16c.55 0 1-.45 1-1v-2H3zm3 4h12v1c0 1.1-.9 2-2 2H8c-1.1 0-2-.9-2-2v-1z"/></svg>
+                </div>
+                <div class="tech-greeting-text">
+                    <h1 id="tech-greeting-title">¡Hola, <span id="tech-user-name">Roberto Rojas</span>!</h1>
+                    <p id="tech-user-specialty">Revisa y administra tus solicitudes de trabajo</p>
+                </div>
+            </section>
+
+            <!-- 4 Métricas KPI -->
+            <section class="tech-kpi-grid" aria-label="Métricas de desempeño">
+                <div class="kpi-card kpi-purple" tabindex="0" role="region" aria-label="Solicitudes nuevas">
+                    <div class="kpi-icon-wrap bg-purple-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg></div>
+                    <div class="kpi-info"><span class="kpi-label">Solicitudes nuevas</span><strong class="kpi-val" id="stat-new-requests">5</strong></div>
+                    <span class="kpi-arrow" aria-hidden="true">›</span>
+                </div>
+                <div class="kpi-card kpi-indigo" tabindex="0" role="region" aria-label="Trabajos en proceso">
+                    <div class="kpi-icon-wrap bg-indigo-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg></div>
+                    <div class="kpi-info"><span class="kpi-label">Trabajos en proceso</span><strong class="kpi-val" id="stat-in-progress">3</strong></div>
+                    <span class="kpi-arrow" aria-hidden="true">›</span>
+                </div>
+                <div class="kpi-card kpi-teal" tabindex="0" role="region" aria-label="Servicios completados">
+                    <div class="kpi-icon-wrap bg-teal-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                    <div class="kpi-info"><span class="kpi-label">Servicios completados</span><strong class="kpi-val" id="stat-completed">15</strong></div>
+                    <span class="kpi-arrow" aria-hidden="true">›</span>
+                </div>
+                <div class="kpi-card kpi-blue" tabindex="0" role="region" aria-label="Calificación promedio">
+                    <div class="kpi-icon-wrap bg-cyan-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></div>
+                    <div class="kpi-info"><span class="kpi-label">Calificación</span><strong class="kpi-val" id="stat-rating">9.5</strong></div>
+                    <span class="kpi-arrow" aria-hidden="true">›</span>
+                </div>
+            </section>
+
+            <!-- Sección: Solicitudes de Trabajo (4 Estados Asíncronos) -->
+            <section class="tech-white-box" aria-labelledby="heading-solicitudes">
+                <div class="white-box-header">
+                    <div class="header-title-pill">
+                        <h2 id="heading-solicitudes">Solicitudes de trabajo</h2>
+                        <span class="badge-pill-green" id="badge-counter-work">5 nuevas</span>
+                    </div>
+                    <div class="header-category-filter">
+                        <select id="select-category-filter" aria-label="Filtrar por categoría">
+                            <option value="all">Todas las categorias</option>
+                            <option value="Plomeria">Plomería / Gasfitería</option>
+                            <option value="Electricista">Electricista</option>
+                            <option value="Gasfiteria">Termas y Calentadores</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="work-cards-list" id="work-cards-list" aria-live="polite"></div>
+            </section>
+
+            <!-- Sección: Tu Disponibilidad -->
+            <section class="tech-white-box" id="disponibilidad" aria-labelledby="heading-disponibilidad">
+                <div class="white-box-header">
+                    <div class="header-title-calendar">
+                        <svg viewBox="0 0 24 24" class="cal-title-icon" fill="currentColor" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 002 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
+                        <h2 id="heading-disponibilidad">Tu disponibilidad</h2>
+                    </div>
+                    <a href="#disponibilidad" class="link-view-calendar" id="btn-toggle-all-calendar">Ver calendario</a>
+                </div>
+                <div class="calendar-days-row" id="calendar-days-row" role="group" aria-label="Días de la semana">
+                    <div class="cal-day-card active" data-day="19" tabindex="0" role="button" aria-pressed="true">
+                        <span class="cal-day-name">LUNES</span><strong class="cal-day-number">19</strong><span class="cal-day-month">OCT</span>
+                    </div>
+                    <div class="cal-day-card" data-day="20" tabindex="0" role="button" aria-pressed="false">
+                        <span class="cal-day-name">MARTES</span><strong class="cal-day-number">20</strong><span class="cal-day-month">OCT</span>
+                    </div>
+                    <div class="cal-day-card" data-day="21" tabindex="0" role="button" aria-pressed="false">
+                        <span class="cal-day-name">MIE</span><strong class="cal-day-number">21</strong><span class="cal-day-month">OCT</span>
+                    </div>
+                    <div class="cal-day-card" data-day="22" tabindex="0" role="button" aria-pressed="false">
+                        <span class="cal-day-name">JUE</span><strong class="cal-day-number">22</strong><span class="cal-day-month">OCT</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="layout.js" data-part="footer" defer></script>
+    <div id="toast-notification" class="toast-notification" aria-live="polite" role="status"></div>
+    <script src="main.js" defer></script>
+    <script src="js/perfil.js" defer></script>
+</body>
+</html>

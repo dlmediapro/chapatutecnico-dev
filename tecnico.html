@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08233b">
+  <title>Roberto Rojas, electricista verificado | Chapa Tu Técnico</title>
+  <meta name="description" content="Perfil verificado, reseñas reales, distritos de atención y tarifa de visita. Solicita una cotización sin compromiso.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://chapatutecnico.pe/tecnico.html">
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:title" content="Técnico verificado | Chapa Tu Técnico">
+  <meta property="og:image" content="https://chapatutecnico.pe/img/tecnicos/avatar/roberto-rojas.webp">
+  <link rel="icon" type="image/webp" href="img/logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/views/flujo.css">
+  <link rel="stylesheet" href="css/views/servicio.css">
+</head>
+
+<body data-page="tecnicos">
+
+  <script src="layout.js" data-part="header" defer></script>
+
+  <main id="main-content" class="flow-main">
+    <div class="flow-container is-wide">
+      <nav class="srv-breadcrumb" aria-label="Miga de pan">
+        <a href="index.html">Inicio</a><span aria-hidden="true">›</span>
+        <a href="servicio.html?tipo=electricidad" id="tp-crumb-servicio">Electricidad</a><span aria-hidden="true">›</span>
+        <a href="tecnicos.html?servicio=electricidad" id="tp-crumb-tecnicos">Técnicos</a><span aria-hidden="true">›</span>
+        <span aria-current="page" id="tp-crumb-nombre">Roberto Rojas</span>
+      </nav>
+
+      <section class="flow-card" aria-labelledby="tp-nombre" style="margin-top:12px">
+        <div class="tp-head">
+          <img class="flow-avatar is-lg" id="tp-avatar" src="img/tecnicos/avatar/roberto-rojas.webp" alt="Foto de Roberto Rojas" width="112" height="112">
+          <div>
+            <h1 class="tp-name" id="tp-nombre">Roberto Rojas</h1>
+            <p class="flow-muted" id="tp-titulo">Maestro electricista</p>
+            <div class="tp-meta">
+              <span class="flow-badge">✓ Identidad y antecedentes verificados</span>
+              <span id="tp-estado" class="flow-badge">🟢 Disponible hoy</span>
+            </div>
+            <div class="tp-meta">
+              <span><span class="tp-stars" aria-hidden="true">★</span> <strong id="tp-rating">4.5</strong> (<span id="tp-resenas">267</span> reseñas)</span>
+              <span>⏱ Responde en <strong id="tp-respuesta">~5 min</strong></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="tp-layout">
+        <div class="flow-stack">
+          <section class="flow-card" aria-labelledby="tp-sobre-title">
+            <h2 class="flow-section-title" id="tp-sobre-title">Sobre su trabajo</h2>
+            <p id="tp-descripcion">Instalaciones residenciales, tableros y emergencias.</p>
+            <div class="tp-facts" style="margin-top:16px">
+              <div class="tp-fact"><strong id="tp-anios">8</strong><span>años de experiencia</span></div>
+              <div class="tp-fact"><strong id="tp-trabajos">267</strong><span>trabajos en Chapa</span></div>
+              <div class="tp-fact"><strong>30 días</strong><span>de garantía</span></div>
+            </div>
+          </section>
+
+          <section class="flow-card" aria-labelledby="tp-incluye-title">
+            <h2 class="flow-section-title" id="tp-incluye-title">Especialidades</h2>
+            <div class="tp-chips" id="tp-especialidades"></div>
+          </section>
+
+          <section class="flow-card" aria-labelledby="tp-zona-title">
+            <h2 class="flow-section-title" id="tp-zona-title">Distritos donde atiende</h2>
+            <div class="tp-chips" id="tp-distritos"></div>
+          </section>
+
+          <section class="flow-card" aria-labelledby="tp-resenas-title">
+            <h2 class="flow-section-title" id="tp-resenas-title">Reseñas de clientes</h2>
+            <div id="tp-lista-resenas"></div>
+          </section>
+        </div>
+
+        <aside class="tp-aside" aria-labelledby="tp-precio-title">
+          <div class="flow-card">
+            <h2 class="flow-small" id="tp-precio-title">Visita y diagnóstico</h2>
+            <p class="tp-price">desde <span id="tp-precio">S/ 80</span></p>
+            <p class="flow-small" style="margin:8px 0 16px">El precio final lo ves en la cotización, antes de pagar. Pedirla es gratis y sin compromiso.</p>
+            <div class="flow-actions">
+              <a class="flow-btn flow-btn-primary flow-btn-block" id="tp-cta" href="solicitud.html?tecnico=roberto-rojas">Solicitar a Roberto</a>
+              <a class="flow-link" id="tp-otros" href="tecnicos.html?servicio=electricidad" style="justify-content:center">Ver otros técnicos</a>
+            </div>
+            <div class="flow-shield" style="margin-top:12px"><span class="flow-shield-icon" aria-hidden="true">🛡</span><span>Pago protegido: el técnico recibe tu pago solo cuando confirmas que el trabajo quedó bien.</span></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script src="layout.js" data-part="footer" defer></script>
+  <script src="main.js" defer></script>
+  <script src="js/data/demo.js" defer></script>
+  <script src="js/tecnico.js" defer></script>
+</body>
+
+</html>

@@ -92,7 +92,10 @@ const server = http.createServer((req, res) => {
         'Content-Type': contentType,
         'Cache-Control': 'no-cache'
       });
-      fs.createReadStream(filePath).pipe(res);
+      // Si el archivo desaparece mientras se lee (p. ej. Google Drive lo reescribe), no tumbar el servidor.
+      fs.createReadStream(filePath)
+        .on('error', () => { if (!res.headersSent) res.writeHead(404); res.end(); })
+        .pipe(res);
     }
   });
 });

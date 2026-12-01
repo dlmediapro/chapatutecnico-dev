@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08233b">
+    <title>Pedido confirmado | Tienda Chapa — Chapa Tu Técnico</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/webp" href="img/logo.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/views/flujo.css">
+    <link rel="stylesheet" href="css/views/checkout.css">
+</head>
+
+<body data-page="pedido">
+
+    <script src="layout.js" data-part="header" data-search="false" defer></script>
+
+    <main id="main-content" class="flow-main">
+        <div class="flow-container">
+            <section class="flow-card" aria-labelledby="pd-titulo">
+                <div class="flow-hero-ok">
+                    <div class="flow-hero-ok-icon" aria-hidden="true">✓</div>
+                    <h1 class="flow-title" id="pd-titulo">¡Pedido confirmado!</h1>
+                    <p class="flow-muted" id="pd-sub">Pedido TC-1042 · Te enviamos el detalle a tu correo.</p>
+                </div>
+                <div class="ck-entrega">
+                    <span class="flow-small">Llega entre el</span>
+                    <strong id="pd-entrega">3 y el 5 de diciembre</strong>
+                    <span class="flow-small" id="pd-direccion">Av. Primavera 1250, Santiago de Surco</span>
+                </div>
+                <ol class="flow-timeline" aria-label="Estado del pedido">
+                    <li class="is-current" aria-current="step">Confirmado</li>
+                    <li>Despachado por proveedor</li>
+                    <li>En camino</li>
+                    <li>Entregado</li>
+                </ol>
+                <div class="flow-actions" style="margin-top:16px">
+                    <a href="cuenta.html" class="flow-btn flow-btn-primary flow-btn-block">Seguir mi pedido</a>
+                    <a href="tienda.html" class="flow-btn flow-btn-secondary flow-btn-block">Volver a la tienda</a>
+                </div>
+            </section>
+
+            <section class="flow-card ck-instalar" id="pd-instalar" hidden aria-labelledby="pd-instalar-title">
+                <h2 class="flow-section-title" id="pd-instalar-title">¿Te lo instalamos?</h2>
+                <p class="flow-muted" id="pd-instalar-texto">Un técnico verificado puede instalarlo cuando llegue.</p>
+                <a href="servicios.html" class="flow-btn flow-btn-secondary" id="pd-instalar-btn" style="margin-top:12px">Ver técnicos</a>
+            </section>
+
+            <section class="flow-card" aria-labelledby="pd-detalle-title">
+                <h2 class="flow-section-title" id="pd-detalle-title">Detalle</h2>
+                <ul class="ck-items" id="pd-items"></ul>
+                <dl class="flow-summary" style="margin-top:12px">
+                    <div class="flow-summary-row"><dt>Envío</dt><dd id="pd-envio">S/ 15.00</dd></div>
+                    <div class="flow-summary-row"><dt>Pago</dt><dd id="pd-metodo">Yape</dd></div>
+                </dl>
+                <div class="flow-total"><span class="flow-total-label">Total pagado</span><span class="flow-total-amount" id="pd-total">S/ 0.00</span></div>
+            </section>
+        </div>
+    </main>
+
+    <script src="layout.js" data-part="footer" defer></script>
+    <script src="main.js" defer></script>
+    <script src="js/data/demo.js" defer></script>
+    <script src="js/flujo.js" defer></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var D = window.ChapaData, F = window.ChapaFlujo;
+        var pedidos = F.leer('chapa_pedidos', []);
+        var id = F.qs('id');
+        var p = pedidos.filter(function (x) { return x.id === id; })[0] || pedidos[0];
+        if (!p) { location.replace('tienda.html'); return; }
+        var fmt = function (iso, opts) {
+            var d = new Date(iso);
+            var dia = d.toLocaleDateString('es-PE', { weekday: 'long' }) + ' ' + d.getDate();
+            return opts.month ? dia + ' de ' + d.toLocaleDateString('es-PE', { month: 'long' }) : dia;
+        };
+        document.getElementById('pd-sub').textContent = 'Pedido ' + p.id + ' · Te enviamos el detalle a tu correo.';
+        document.getElementById('pd-entrega').textContent = fmt(p.entregaDesde, { weekday: 'long', day: 'numeric' }) + ' y el ' + fmt(p.entregaHasta, { weekday: 'long', day: 'numeric', month: 'long' });
+        document.getElementById('pd-direccion').textContent = 'en ' + p.direccion;
+        document.getElementById('pd-items').innerHTML = p.items.map(function (it) {
+            return '<li class="ck-item"><img src="' + F.esc(it.imagen) + '" alt="" width="56" height="56"><span><strong>' + F.esc(it.nombre) + '</strong><span class="flow-small">Cantidad: ' + (it.cantidad || 1) + '</span></span><span class="ck-item-precio">' + D.soles(it.precio * (it.cantidad || 1)) + '</span></li>';
+        }).join('');
+        document.getElementById('pd-envio').textContent = p.envio === 0 ? 'Gratis' : D.soles(p.envio);
+        document.getElementById('pd-metodo').textContent = { yape: 'Yape', plin: 'Plin', tarjeta: 'Tarjeta' }[p.metodo] || p.metodo;
+        document.getElementById('pd-total').textContent = D.soles(p.total);
+        // Puente con el negocio de servicios
+        var conInstalacion = p.items.map(function (it) { var x = D.producto(it.id); return x && x.instalacion; }).filter(Boolean)[0];
+        if (conInstalacion) {
+            var s = D.servicio(conInstalacion);
+            document.getElementById('pd-instalar').hidden = false;
+            document.getElementById('pd-instalar-texto').textContent = 'Un técnico verificado de ' + s.nombre.toLowerCase() + ' puede instalarlo o usarlo por ti cuando llegue, desde S/ ' + s.precioDesde + '.';
+            var b = document.getElementById('pd-instalar-btn');
+            b.href = 'tecnicos.html?servicio=' + s.id;
+            b.textContent = 'Ver técnicos de ' + s.nombre.toLowerCase();
+        }
+    });
+    </script>
+</body>
+
+</html>

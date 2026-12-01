@@ -35,23 +35,21 @@
   var hideSearch = (s && s.dataset && s.dataset.search === 'false') || (s && s.dataset && s.dataset.variant === 'compact') || page === 'cobertura' || page === 'soporte' || page === 'tienda';
 
   var navLink = function (id, href, text) {
-    var isActive = (page === id || (page === 'producto' && id === 'tienda'));
+    var SECCION = { producto: 'tienda', carrito: 'tienda', compra: 'tienda', pedido: 'tienda', soporte: 'ayuda' };
+    var isActive = (page === id || SECCION[page] === id);
     return '<a href="' + href + '" class="nav-link' + (isActive ? ' active' : '') + '"' + (isActive ? ' aria-current="page"' : '') + '>' + text + '</a>';
   };
   var navDot = '<span class="nav-dot" aria-hidden="true">•</span>';
 
   var header =
+    '<a class="skip-link" href="#main-content">Saltar al contenido</a>' +
     '<div class="topbar"><div class="container topbar-container">' +
       '<div class="topbar-left" aria-hidden="true"></div>' +
-      '<p class="topbar-text">***Atención 24/7. Cobertura solo en Lima Metropolitana***</p>' +
+      '<p class="topbar-text">Atención 24/7 · Cobertura en Lima Metropolitana</p>' +
       '<div class="topbar-right">' +
         '<div class="topbar-location">' +
           '<svg class="topbar-pin-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>' +
           '<span>Lima, Lima, Perú</span>' +
-        '</div>' +
-        '<div class="topbar-flags" aria-label="Idiomas disponibles">' +
-          '<img src="img/flag-pe.svg" alt="Español (Perú)" class="flag" width="28" height="19">' +
-          '<img src="img/flag-us.svg" alt="English (United States)" class="flag" width="28" height="19">' +
         '</div>' +
       '</div></div></div>' +
     '<header class="header' + (hideSearch ? ' header-compact' : '') + '">' +
@@ -62,13 +60,12 @@
         '<div class="header-main">' +
           '<nav class="navbar" id="navbar" aria-label="Navegación principal">' +
             '<div class="mobile-nav-header"><span class="mobile-nav-title">MENÚ</span><button type="button" class="mobile-nav-close" id="mobile-nav-close" aria-label="Cerrar menú">&times;</button></div>' +
-            navLink('inicio', 'index.html', 'INICIO') + navDot +
-            navLink('nosotros', 'nosotros.html', 'NOSOTROS') + navDot +
             navLink('servicios', 'servicios.html', 'SERVICIOS') + navDot +
+            navLink('tecnicos', 'tecnicos.html', 'TÉCNICOS') + navDot +
+            navLink('tienda', 'tienda.html', 'TIENDA CHAPA') + navDot +
             navLink('cobertura', 'cobertura.html', 'COBERTURA') + navDot +
-            navLink('soporte', 'soporte.html', 'SOPORTE') + navDot +
-            navLink('tienda', 'tienda.html', 'TIENDA CHAPA') +
-            '<div class="mobile-nav-footer"><a href="https://wa.me/51998204667?text=Hola%20Chapa%20Tu%20T%C3%A9cnico,%20necesito%20atenci%C3%B3n%20de%20emergencia" target="_blank" rel="noopener noreferrer" class="btn-emergency-mobile"><img src="img/icons/whatsapp.svg" alt="" width="20" height="20"> EMERGENCIA 24/7</a></div>' +
+            navLink('ayuda', 'soporte.html', 'AYUDA') +
+            '<div class="mobile-nav-footer"><button type="button" class="btn-emergency-mobile" data-emergencia aria-haspopup="dialog"><span aria-hidden="true">⚡</span> EMERGENCIA 24/7</button></div>' +
           '</nav>' +
           (hideSearch ? '' :
           '<form class="search-bar" role="search" action="servicios.html" method="get">' +
@@ -78,6 +75,7 @@
           '</form>') +
         '</div>' +
         '<div class="header-actions">' +
+          '<button type="button" class="btn-emergencia" data-emergencia aria-haspopup="dialog" aria-label="Emergencia 24/7"><span aria-hidden="true">⚡</span><span class="btn-emergencia-text">Emergencia 24/7</span><span class="btn-emergencia-short" aria-hidden="true">24/7</span></button>' +
           '<div class="header-account-wrap" id="header-account-wrap">' +
             '<a href="login.html" class="header-account' + (page === 'login' || page === 'cuenta' || page === 'perfil' ? ' active' : '') + '" id="header-account-btn" aria-haspopup="menu" aria-expanded="false" title="Iniciar sesión" aria-label="Iniciar sesión o acceder a mi cuenta">' +
               '<img src="img/icon-cuenta.svg" alt="" width="36" height="36" class="account-icon"><span class="account-text">INICIAR SESIÓN</span>' +
@@ -85,13 +83,14 @@
             '<div class="header-account-menu" id="header-account-menu" role="menu" aria-label="Menú de usuario" hidden>' +
               '<div class="menu-user-info"><span class="menu-user-name" id="menu-user-name">Usuario</span><span class="menu-user-email" id="menu-user-email">usuario@chapatutecnico.pe</span></div>' +
               '<hr class="menu-divider">' +
-              '<a href="cuenta.html" class="menu-item" role="menuitem"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg> Mi Cuenta</a>' +
-              '<a href="mensajes.html" class="menu-item" role="menuitem"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg> Notificaciones</a>' +
-              '<button type="button" class="menu-item menu-item-logout" id="btn-header-logout" role="menuitem"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg> Cerrar Sesión</button>' +
+              '<a href="cuenta.html" class="menu-item" role="menuitem"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg> Mi cuenta</a>' +
+              '<a href="cuenta.html" class="menu-item" role="menuitem"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg> Mis servicios y pedidos</a>' +
+              '<a href="mensajes.html" class="menu-item" role="menuitem"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg> Mensajes</a>' +
+              '<button type="button" class="menu-item menu-item-logout" id="btn-header-logout" role="menuitem"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg> Cerrar sesión</button>' +
             '</div>' +
           '</div>' +
           '<a href="mensajes.html" class="icon-link header-notif' + (page === 'mensajes' ? ' active' : '') + '" aria-label="Notificaciones y mensajes" title="Notificaciones"><img src="img/111.svg" alt="" width="38" height="38"></a>' +
-          '<a href="carrito.html" class="icon-link icon-cart' + (page === 'carrito' || page === 'compra' ? ' active' : '') + '" aria-label="Mi Carrito" title="Mi Carrito"><img src="img/222.svg" alt="" width="38" height="38"></a>' +
+          '<a href="carrito.html" class="icon-link icon-cart' + (page === 'carrito' || page === 'compra' ? ' active' : '') + '" aria-label="Carrito de Tienda Chapa" title="Carrito de Tienda Chapa"><img src="img/222.svg" alt="" width="38" height="38"></a>' +
           '<button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navbar"><span class="menu-toggle-bar"></span><span class="menu-toggle-bar"></span><span class="menu-toggle-bar"></span></button>' +
         '</div>' +
       '</div>' +
@@ -112,14 +111,17 @@
 
   var footer =
     '<footer class="footer"><h2 class="sr-only">Navegación del pie de página</h2><div class="container footer-container">' +
-    '<div class="footer-col"><h3 class="footer-col-title">Inicio:</h3><ul>' +
-    '<li><a href="login.html">Iniciar Sesión</a></li><li><a href="nosotros.html">Nosotros</a></li><li><a href="servicios.html">Servicios Generales</a></li>' +
-    '<li><a href="cobertura.html">Cobertura Lima</a></li><li><a href="tecnicos.html">Nuestros Técnicos</a></li><li><a href="soporte.html">Centro de Soporte</a></li>' +
-    '<li><a href="perfil.html">Perfil Técnico</a></li><li><a href="solicitud.html">Detalle Solicitud</a></li><li><a href="mensajes.html">Bandeja de Mensajes</a></li></ul></div>' +
-    '<div class="footer-col"><h3 class="footer-col-title">Categoría:</h3><ul>' +
-    '<li><a href="servicios.html">Gasfitero</a></li><li><a href="electricidad.html">Electricista</a></li><li><a href="servicios.html">Línea Blanca</a></li>' +
-    '<li><a href="servicios.html">Carpintería</a></li><li><a href="electricidad.html">Otros Servicios</a></li></ul></div>' +
-    '<div class="footer-col support-col"><h3 class="footer-col-title">Soporte</h3><p>Atención 24/7.</p><p>Consulta a los siguientes datos</p>' +
+    '<div class="footer-col"><h3 class="footer-col-title">Chapa Tu Técnico</h3><ul>' +
+    '<li><a href="nosotros.html">Nosotros</a></li><li><a href="index.html#como-funciona">Cómo funciona</a></li>' +
+    '<li><a href="tecnicos.html">Nuestros técnicos</a></li><li><a href="cobertura.html">Cobertura en Lima</a></li></ul></div>' +
+    '<div class="footer-col"><h3 class="footer-col-title">Servicios</h3><ul>' +
+    '<li><a href="servicio.html?tipo=electricidad">Electricidad</a></li><li><a href="servicio.html?tipo=gasfiteria">Gasfitería</a></li>' +
+    '<li><a href="servicio.html?tipo=cerrajeria">Cerrajería</a></li><li><a href="servicio.html?tipo=linea-blanca">Línea blanca</a></li>' +
+    '<li><a href="servicios.html">Ver los 12 servicios</a></li></ul></div>' +
+    '<div class="footer-col"><h3 class="footer-col-title">Tienda Chapa</h3><ul>' +
+    '<li><a href="tienda.html">Herramientas</a></li><li><a href="carrito.html">Mi carrito</a></li>' +
+    '<li><a href="soporte.html">Envíos y devoluciones</a></li></ul></div>' +
+    '<div class="footer-col support-col"><h3 class="footer-col-title">Ayuda 24/7</h3><p><a href="soporte.html">Centro de ayuda</a></p>' +
     '<p><a href="tel:+51998204667" class="support-contact-link" aria-label="Llamar o escribir a soporte por WhatsApp: 998 204 667">' + svgWaSupport + ' <strong>998 204 667</strong></a></p>' +
     '<p><a href="mailto:chapatutecnico@gmail.com" class="support-contact-link" aria-label="Enviar correo electrónico a chapatutecnico@gmail.com">' + svgMailSupport + ' <strong>chapatutecnico@gmail.com</strong></a></p></div>' +
     '<div class="footer-col payment-col"><h3 class="footer-col-title">Medios de pago</h3>' +
@@ -137,18 +139,8 @@
     '<a href="https://www.tiktok.com/@chapatutecnico" class="footer-social-link social-tiktok" target="_blank" rel="noopener noreferrer" aria-label="Cuenta oficial de TikTok de Chapa Tu Técnico (abre en nueva pestaña)">' + svgTk + '</a>' +
     '</div></div></div><p class="footer-bottom">© 2026 | Empresa peruana innovadora</p></footer>';
 
+  // Emergencia 24/7: vive en el header de todas las páginas (antes era un botón flotante que tapaba contenido).
   var fabWhatsApp = '';
-  var isFabPage = (page === 'inicio' || page === 'nosotros' || page === 'servicios' || page === 'cobertura');
-  if (isFabPage && !location.pathname.includes('electricidad')) {
-    fabWhatsApp =
-      '<aside class="fab-whatsapp-container" aria-label="Canal de asistencia de emergencia 24/7">' +
-        '<a href="https://wa.me/51998204667?text=Hola%20Chapa%20Tu%20T%C3%A9cnico,%20necesito%20un%20t%C3%A9cnico%20de%20emergencia%2024/7" ' +
-           'class="fab-whatsapp-btn" target="_blank" rel="noopener noreferrer" aria-label="Contactar a técnico de emergencia por WhatsApp 24/7" title="Emergencia 24/7 - Contactar por WhatsApp">' +
-          '<span class="fab-whatsapp-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="36" height="36" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg></span>' +
-          '<span class="fab-whatsapp-label">Emergencia 24/7</span><span class="fab-whatsapp-badge" aria-hidden="true">24/7</span><span class="fab-whatsapp-pulse" aria-hidden="true"></span>' +
-        '</a>' +
-      '</aside>';
-  }
 
   // FASE 1: Inyección Above-the-fold
   if (part === 'header') {
@@ -160,6 +152,12 @@
       authScript.src = 'auth.js';
       authScript.defer = true;
       document.head.appendChild(authScript);
+    }
+    if (!document.querySelector('script[src*="emergencia.js"]')) {
+      var emergScript = document.createElement('script');
+      emergScript.src = 'js/emergencia.js';
+      emergScript.defer = true;
+      document.head.appendChild(emergScript);
     }
     if (!document.querySelector('script[src*="meta-pixel.js"]')) {
       var pixelScript = document.createElement('script');
@@ -178,6 +176,19 @@
       pixelScriptFooter.defer = true;
       document.head.appendChild(pixelScriptFooter);
     }
+  }
+
+  // Accesibilidad: el enlace "Saltar al contenido" necesita un destino en todas las páginas.
+  if (part === 'header') {
+    var asegurarMain = function () {
+      if (!document.getElementById('main-content')) {
+        var m = document.querySelector('main');
+        if (m) m.id = 'main-content';
+      }
+      var mc = document.getElementById('main-content');
+      if (mc && !mc.hasAttribute('tabindex')) mc.setAttribute('tabindex', '-1');
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', asegurarMain); else asegurarMain();
   }
 
   // FASE 3: Delegación a auth.js para sincronización de estados

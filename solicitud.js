@@ -1,266 +1,194 @@
 /* ==========================================================================
-   Chapa Tu Técnico — Lógica de Interacción: CONSULTA CLIENTE (solicitud.js)
-   Fidelidad Figma, WCAG 2.1 AA & Desacoplamiento de Sesión
+   Paso 1 · Describe tu problema (solicitud.html?tecnico=<id>[&urgencia=hoy])
+   - Técnico y problemas frecuentes salen de js/data/demo.js.
+   - El login se pide al ENVIAR y el borrador se conserva (UC-04).
+   - Al enviar se crea la reserva (estado "Enviada") y se abre el chat (Paso 2).
    ========================================================================== */
 (function () {
     'use strict';
 
-    document.addEventListener('DOMContentLoaded', initConsultaCliente);
+    var KEY_BORRADOR = 'chapa_solicitud_borrador';
 
-    function getActiveSessionUser() {
-        try {
-            var raw = localStorage.getItem('ctt_profile') || localStorage.getItem('chapa_auth_user');
-            if (raw) {
-                var p = JSON.parse(raw);
-                var name = p.nombre || (p.firstname ? (p.firstname + (p.lastname ? ' ' + p.lastname : '')).trim() : null) || p.name;
-                if (name) {
-                    return {
-                        nombre: name,
-                        distrito: p.distrito || p.district || 'Surco, Lima',
-                        verificado: p.verificado !== undefined ? p.verificado : true
-                    };
-                }
-            }
-        } catch (_) {}
-        return {
-            nombre: 'Diego León',
-            distrito: 'Surco, Lima',
-            verificado: true
-        };
-    }
-
-    function hydrateSessionUI(user) {
-        var nameEl = document.getElementById('session-user-name');
-        var distEl = document.getElementById('session-user-district');
-        if (nameEl) nameEl.textContent = user.nombre;
-        if (distEl) distEl.textContent = user.distrito;
-    }
-
-    function initConsultaCliente() {
+    function init() {
+        var D = window.ChapaData, F = window.ChapaFlujo;
         var form = document.getElementById('form-consulta-cliente');
-        if (!form) return;
+        if (!D || !F || !form) return;
 
-        var currentUser = getActiveSessionUser();
-        hydrateSessionUI(currentUser);
+        var borrador = F.leer(KEY_BORRADOR, null);
+        var reservaPrevia = F.reserva();
+        var tecnicoId = F.qs('tecnico') || (borrador && borrador.tecnicoId) || (reservaPrevia && reservaPrevia.tecnicoId) || D.tecnicoDemoId;
+        var t = D.tecnico(tecnicoId) || D.tecnico(D.tecnicoDemoId);
+        var s = D.servicio(t.servicio);
+        var corto = t.nombre.split(' ')[0];
+        var sesion = F.sesion();
 
-        var chips = document.querySelectorAll('.chip-item');
+        // --- Técnico ---
+        var av = document.getElementById('sol-tec-avatar');
+        av.src = t.avatar;
+        av.alt = 'Foto de ' + t.nombre;
+        document.getElementById('sol-tec-nombre').textContent = t.nombre;
+        document.getElementById('sol-tec-titulo').textContent = t.titulo + ' · ' + s.nombre;
+        document.getElementById('sol-tec-rating').textContent = '★ ' + t.rating.toFixed(1) + ' (' + t.resenas + ')';
+        document.getElementById('sol-tec-respuesta').textContent = 'Responde en ' + t.respuesta;
+        document.getElementById('form-heading').textContent = 'Cuéntale a ' + corto + ' qué pasa';
+        document.getElementById('sol-back').href = 'tecnico.html?id=' + t.id;
+        document.getElementById('sol-back-text').textContent = 'Volver al perfil de ' + corto;
+        document.getElementById('sol-otro').href = 'tecnicos.html?servicio=' + s.id;
+        document.getElementById('sol-nota').textContent = sesion
+            ? 'Se abrirá el chat con ' + corto + ' con este resumen. Pagas solo si aceptas la cotización.'
+            : 'Al enviar te pediremos iniciar sesión; no perderás lo que escribiste. Pagas solo si aceptas la cotización.';
+
+        // --- Problemas frecuentes de la especialidad ---
+        var chipsBox = document.getElementById('sol-chips');
+        chipsBox.innerHTML = s.problemas.concat(['Otro problema']).map(function (p) {
+            return '<button type="button" class="chip-item" aria-pressed="false" data-chip="' + F.esc(p) + '">' +
+                '<span class="chip-icon" aria-hidden="true">' + (p === 'Otro problema' ? '+' : s.icono) + '</span>' +
+                '<span class="chip-label">' + F.esc(p) + '</span><span class="chip-check" aria-hidden="true"></span></button>';
+        }).join('');
+        function marcarChip(chip, on) {
+            chip.classList.toggle('is-selected', on);
+            chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+            chip.querySelector('.chip-check').textContent = on ? '✓' : '';
+        }
+        chipsBox.addEventListener('click', function (e) {
+            var chip = e.target.closest('.chip-item');
+            if (!chip) return;
+            marcarChip(chip, !chip.classList.contains('is-selected'));
+            document.getElementById('chips-error').textContent = '';
+        });
+
+        // --- Detalle ---
         var textarea = document.getElementById('consulta-mensaje');
-        var charCounter = document.getElementById('char-counter');
-        var uploadTrigger = document.getElementById('upload-trigger');
+        var counter = document.getElementById('char-counter');
+        textarea.addEventListener('input', function () {
+            counter.textContent = textarea.value.length + ' / 300';
+            document.getElementById('chips-error').textContent = '';
+        });
+
+        // --- Fotos (vista previa local; máx. 3) ---
+        var fotos = [];
         var fileInput = document.getElementById('consulta-file-input');
-        var photoCounterBadge = document.getElementById('photo-counter-badge');
-        var urgencyRadios = document.querySelectorAll('input[name="urgencia"]');
-        var cardHoy = document.getElementById('card-urgencia-hoy');
-        var cardProgramar = document.getElementById('card-urgencia-programar');
-        var schedulePicker = document.getElementById('schedule-picker');
-        var fechaInput = document.getElementById('fecha-servicio');
-        var urgencyNoticeBanner = document.getElementById('urgency-notice-banner');
-        var urgencyNoticeText = document.getElementById('urgency-notice-text');
-        var btnSubmit = document.getElementById('btn-submit-consulta');
-
-        var state = { photosCount: 1, uploadedFiles: [] };
-
-        chips.forEach(function (chip) {
-            chip.addEventListener('click', function () {
-                var isSelected = chip.classList.toggle('is-selected');
-                chip.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-                var checkSpan = chip.querySelector('.chip-check');
-                if (checkSpan) checkSpan.textContent = isSelected ? '✓' : '';
+        var slots = document.getElementById('photo-slots-container');
+        function renderFotos() {
+            slots.innerHTML = fotos.map(function (f, i) {
+                return '<div class="photo-slot-item is-filled"><img src="' + f.url + '" alt="Foto adjunta ' + (i + 1) + '" class="slot-preview-image" width="80" height="80">' +
+                    '<button type="button" class="btn-remove-photo" data-i="' + i + '" aria-label="Quitar foto ' + (i + 1) + '">×</button></div>';
+            }).join('');
+            document.getElementById('photo-counter-badge').textContent = fotos.length + ' / 3 archivos';
+            document.getElementById('upload-trigger').disabled = fotos.length >= 3;
+        }
+        document.getElementById('upload-trigger').addEventListener('click', function () { if (fotos.length < 3) fileInput.click(); });
+        fileInput.addEventListener('change', function () {
+            Array.prototype.slice.call(fileInput.files).forEach(function (file) {
+                if (fotos.length < 3) fotos.push({ nombre: file.name, url: URL.createObjectURL(file) });
             });
+            fileInput.value = '';
+            renderFotos();
+        });
+        slots.addEventListener('click', function (e) {
+            var b = e.target.closest('.btn-remove-photo');
+            if (!b) return;
+            fotos.splice(parseInt(b.dataset.i, 10), 1);
+            renderFotos();
+        });
+        renderFotos();
+
+        // --- Urgencia ---
+        var fecha = document.getElementById('fecha-servicio');
+        var manana = new Date();
+        manana.setDate(manana.getDate() + 1);
+        fecha.min = fecha.value = manana.toISOString().slice(0, 10);
+        function setUrgencia(valor) {
+            var hoy = valor !== 'programar';
+            document.querySelector('input[name="urgencia"][value="' + (hoy ? 'hoy' : 'programar') + '"]').checked = true;
+            document.getElementById('card-urgencia-hoy').classList.toggle('is-checked', hoy);
+            document.getElementById('card-urgencia-programar').classList.toggle('is-checked', !hoy);
+            document.getElementById('schedule-picker').hidden = hoy;
+        }
+        document.querySelectorAll('input[name="urgencia"]').forEach(function (r) {
+            r.addEventListener('change', function () { setUrgencia(r.value); });
         });
 
-        if (textarea && charCounter) {
-            textarea.addEventListener('input', function () {
-                charCounter.textContent = textarea.value.length + ' / 300';
-            });
-        }
-
-        function updatePhotoCounter() {
-            if (photoCounterBadge) {
-                photoCounterBadge.textContent = state.photosCount + ' / 3 archivos';
-            }
-        }
-
-        var btnRemoveInitial = document.getElementById('btn-remove-slot-1');
-        if (btnRemoveInitial) {
-            btnRemoveInitial.addEventListener('click', function (e) {
-                e.stopPropagation();
-                var slot1 = document.getElementById('slot-1');
-                if (slot1) {
-                    slot1.className = 'photo-slot-item is-empty';
-                    slot1.setAttribute('role', 'button');
-                    slot1.setAttribute('tabindex', '0');
-                    slot1.setAttribute('aria-label', 'Añadir foto o video 1');
-                    slot1.innerHTML = '<span class="slot-add-icon" aria-hidden="true">+</span>';
-                    bindEmptySlotClick(slot1);
-                }
-                state.photosCount = Math.max(0, state.photosCount - 1);
-                updatePhotoCounter();
-            });
-        }
-
-        if (uploadTrigger && fileInput) {
-            uploadTrigger.addEventListener('click', function () {
-                if (state.photosCount < 3) fileInput.click();
-            });
-            uploadTrigger.addEventListener('keydown', function (e) {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    uploadTrigger.click();
-                }
-            });
-        }
-
-        function bindEmptySlotClick(slot) {
-            slot.addEventListener('click', function () {
-                if (fileInput && state.photosCount < 3) fileInput.click();
-            });
-            slot.addEventListener('keydown', function (e) {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    slot.click();
-                }
-            });
-        }
-
-        document.querySelectorAll('.photo-slot-item.is-empty').forEach(bindEmptySlotClick);
-
-        if (fileInput) {
-            fileInput.addEventListener('change', function () {
-                var files = Array.from(fileInput.files);
-                if (!files.length) return;
-
-                files.forEach(function (file) {
-                    if (state.photosCount >= 3) return;
-                    var nextEmptySlot = document.querySelector('.photo-slot-item.is-empty');
-                    if (!nextEmptySlot) return;
-
-                    var objectUrl = URL.createObjectURL(file);
-                    state.uploadedFiles.push({ file: file, url: objectUrl });
-                    state.photosCount++;
-
-                    nextEmptySlot.className = 'photo-slot-item is-filled';
-                    nextEmptySlot.removeAttribute('role');
-                    nextEmptySlot.removeAttribute('tabindex');
-                    nextEmptySlot.innerHTML =
-                        '<img src="' + objectUrl + '" alt="Vista previa de archivo adjunto" class="slot-preview-image" width="80" height="80">' +
-                        '<button type="button" class="btn-remove-photo" aria-label="Eliminar foto">×</button>';
-
-                    var removeBtn = nextEmptySlot.querySelector('.btn-remove-photo');
-                    if (removeBtn) {
-                        removeBtn.addEventListener('click', function (e) {
-                            e.stopPropagation();
-                            nextEmptySlot.className = 'photo-slot-item is-empty';
-                            nextEmptySlot.setAttribute('role', 'button');
-                            nextEmptySlot.setAttribute('tabindex', '0');
-                            nextEmptySlot.setAttribute('aria-label', 'Añadir foto o video');
-                            nextEmptySlot.innerHTML = '<span class="slot-add-icon" aria-hidden="true">+</span>';
-                            bindEmptySlotClick(nextEmptySlot);
-                            state.photosCount = Math.max(0, state.photosCount - 1);
-                            updatePhotoCounter();
-                        });
-                    }
-                });
-                updatePhotoCounter();
-                fileInput.value = '';
-            });
-        }
-
-        if (fechaInput) {
-            var tomorrow = new Date();
-            tomorrow.setDate(tomorrow.getDate() + 1);
-            var yyyy = tomorrow.getFullYear();
-            var mm = String(tomorrow.getMonth() + 1).padStart(2, '0');
-            var dd = String(tomorrow.getDate()).padStart(2, '0');
-            fechaInput.min = yyyy + '-' + mm + '-' + dd;
-            fechaInput.value = yyyy + '-' + mm + '-' + dd;
-        }
-
-        urgencyRadios.forEach(function (radio) {
-            radio.addEventListener('change', function () {
-                var isHoy = (radio.value === 'hoy');
-                if (cardHoy) cardHoy.classList.toggle('is-checked', isHoy);
-                if (cardProgramar) cardProgramar.classList.toggle('is-checked', !isHoy);
-
-                if (schedulePicker) {
-                    schedulePicker.style.display = isHoy ? 'none' : 'block';
-                    schedulePicker.setAttribute('aria-hidden', isHoy ? 'true' : 'false');
-                }
-
-                if (urgencyNoticeBanner && urgencyNoticeText) {
-                    var bannerIcon = urgencyNoticeBanner.querySelector('.notice-banner-icon');
-                    if (isHoy) {
-                        if (bannerIcon) bannerIcon.textContent = '⚠️';
-                        urgencyNoticeText.textContent = 'Priorizamos tu solicitud: el técnico verá la urgencia en el primer mensaje del chat.';
-                    } else {
-                        if (bannerIcon) bannerIcon.textContent = '📅';
-                        urgencyNoticeText.textContent = 'Solicitud agendada: coordinarás la confirmación exacta de fecha y hora directamente en el chat.';
-                    }
-                }
-            });
+        // --- Dirección ---
+        var dir = document.getElementById('sol-direccion');
+        dir.addEventListener('input', function () {
+            dir.removeAttribute('aria-invalid');
+            document.getElementById('direccion-error').textContent = '';
         });
+
+        // --- Valores iniciales: borrador (tras el login) > parámetros > sesión ---
+        if (borrador && borrador.tecnicoId === t.id) {
+            chipsBox.querySelectorAll('.chip-item').forEach(function (c) { marcarChip(c, borrador.chips.indexOf(c.dataset.chip) > -1); });
+            textarea.value = borrador.mensaje || '';
+            counter.textContent = textarea.value.length + ' / 300';
+            setUrgencia(borrador.urgencia);
+            if (borrador.fecha) fecha.value = borrador.fecha;
+            if (borrador.hora) document.getElementById('hora-servicio').value = borrador.hora;
+            dir.value = borrador.direccion || '';
+            if (sesion) document.getElementById('sol-aviso-login').hidden = false;
+        } else {
+            marcarChip(chipsBox.querySelector('.chip-item'), true);
+            setUrgencia(F.qs('urgencia') === 'programar' ? 'programar' : 'hoy');
+        }
+        if (!dir.value && sesion) dir.value = (sesion.direccion || D.cliente.direccion) + ', ' + (sesion.distrito || D.cliente.distrito);
+
+        function leerFormulario() {
+            var urg = document.querySelector('input[name="urgencia"]:checked').value;
+            return {
+                tecnicoId: t.id,
+                chips: Array.prototype.map.call(chipsBox.querySelectorAll('.chip-item.is-selected'), function (c) { return c.dataset.chip; }),
+                mensaje: textarea.value.trim(),
+                urgencia: urg,
+                fecha: urg === 'programar' ? fecha.value : null,
+                hora: urg === 'programar' ? document.getElementById('hora-servicio').value : null,
+                direccion: dir.value.trim(),
+                fotos: fotos.length
+            };
+        }
 
         form.addEventListener('submit', function (e) {
             e.preventDefault();
+            var datos = leerFormulario();
 
-            var selectedChips = [];
-            document.querySelectorAll('.chip-item.is-selected').forEach(function (chip) {
-                var label = chip.querySelector('.chip-label');
-                if (label) selectedChips.push(label.textContent.trim());
-            });
-
-            var mensajeTexto = textarea ? textarea.value.trim() : '';
-            var radioChecked = document.querySelector('input[name="urgencia"]:checked');
-            var urgenciaSeleccionada = radioChecked ? radioChecked.value : 'hoy';
-            var fechaProgramada = (urgenciaSeleccionada === 'programar' && fechaInput) ? fechaInput.value : null;
-            var horaSelect = document.getElementById('hora-servicio');
-            var horaProgramada = (urgenciaSeleccionada === 'programar' && horaSelect) ? horaSelect.value : null;
-
-            if (selectedChips.length === 0 && mensajeTexto.length === 0) {
-                var firstChip = document.querySelector('.chip-item');
-                if (firstChip) firstChip.focus();
+            // Validación con el error junto al campo (Nielsen #9).
+            if (!datos.chips.length && !datos.mensaje) {
+                document.getElementById('chips-error').textContent = 'Elige al menos un problema o escribe un detalle.';
+                chipsBox.querySelector('.chip-item').focus();
+                return;
+            }
+            if (sesion && datos.direccion.length < 8) {
+                dir.setAttribute('aria-invalid', 'true');
+                document.getElementById('direccion-error').textContent = 'Escribe la dirección con calle, número y distrito.';
+                dir.focus();
                 return;
             }
 
-            var activeUser = getActiveSessionUser();
-            var consultaPayload = {
-                tecnico: {
-                    id: 'roberto-rojas',
-                    nombre: 'Roberto Rojas',
-                    especialidad: 'Especialista en instalaciones eléctricas',
-                    avatar: 'assets/img/tecnicos/roberto-rojas-avatar.webp',
-                    rating: 4.9,
-                    tiempoRespuesta: '~3 min'
-                },
-                problema: {
-                    chips: selectedChips,
-                    mensaje: mensajeTexto || 'Sin mensaje adicional (problema especificado en selección rápida)',
-                    fotosCount: state.photosCount,
-                    urgencia: urgenciaSeleccionada,
-                    fechaProgramada: fechaProgramada,
-                    horaProgramada: horaProgramada
-                },
-                cliente: {
-                    nombre: activeUser.nombre,
-                    distrito: activeUser.distrito,
-                    verificado: activeUser.verificado
-                },
-                creadoEn: new Date().toISOString()
-            };
-
-            try {
-                localStorage.setItem('chapa_consulta_actual', JSON.stringify(consultaPayload));
-            } catch (_) {}
-
-            if (btnSubmit) {
-                btnSubmit.disabled = true;
-                btnSubmit.classList.add('is-submitting');
-                btnSubmit.innerHTML = '<span class="btn-iniciar-text">✓ CONECTANDO CON ROBERTO ROJAS...</span>';
+            // Sin sesión: guardamos el borrador y vamos al login, que nos devuelve aquí.
+            if (!sesion) {
+                F.escribir(KEY_BORRADOR, datos);
+                F.pedirLogin('Para enviar tu solicitud a ' + corto);
+                return;
             }
 
-            setTimeout(function () {
-                window.location.href = 'chat.html';
-            }, 300);
+            var cot = D.cotizacion(t.id);
+            F.nuevaReserva(t.id);
+            F.guardarReserva({
+                estado: 'Enviada',
+                monto: cot.monto,
+                itemsCotizacion: cot.items,
+                direccion: datos.direccion,
+                problema: { chips: datos.chips, mensaje: datos.mensaje, urgencia: datos.urgencia, fecha: datos.fecha, hora: datos.hora, fotos: datos.fotos }
+            });
+            try { localStorage.removeItem(KEY_BORRADOR); } catch (_) {}
+
+            var btn = document.getElementById('btn-submit-consulta');
+            btn.disabled = true;
+            btn.classList.add('is-submitting');
+            document.getElementById('btn-submit-text').textContent = 'Enviando a ' + corto + '…';
+            setTimeout(function () { location.href = 'chat.html'; }, 350);
         });
     }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
 })();

@@ -59,13 +59,13 @@
     <div class="hero-wrap">
         <img src="img/banner_principal.webp" srcset="img/banner_principal-640.webp 640w, img/banner_principal-1133.webp 1133w, img/banner_principal.webp 1920w" sizes="(max-width: 768px) 100vw, (max-width: 1280px) 1133px, 100vw" alt="Servicio técnico profesional de confianza para el hogar en Lima" class="hero-bg-img" width="1920" height="1080" fetchpriority="high" decoding="async">
         <div class="hero-overlay" aria-hidden="true"></div>
+        <a class="skip-link" href="#main-content">Saltar al contenido</a>
         <div class="topbar">
             <div class="container topbar-container">
                 <div class="topbar-left" aria-hidden="true"></div>
-                <p class="topbar-text">***Atención 24/7. Cobertura solo en Lima Metropolitana***</p>
+                <p class="topbar-text">Atención 24/7 · Cobertura en Lima Metropolitana</p>
                 <div class="topbar-right">
                     <div class="topbar-location"><svg class="topbar-pin-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span>Lima, Lima, Perú</span></div>
-                    <div class="topbar-flags" aria-label="Idiomas disponibles"><img src="img/flag-pe.svg" alt="Español (Perú)" class="flag" width="28" height="19"><img src="img/flag-us.svg" alt="English (United States)" class="flag" width="28" height="19"></div>
                 </div>
             </div>
         </div>
@@ -75,13 +75,12 @@
                 <div class="header-main">
                     <nav class="navbar" id="navbar" aria-label="Navegación principal">
                         <div class="mobile-nav-header"><span class="mobile-nav-title">MENÚ</span><button type="button" class="mobile-nav-close" id="mobile-nav-close" aria-label="Cerrar menú">&times;</button></div>
-                        <a href="index.html" class="nav-link active" aria-current="page">INICIO</a><span class="nav-dot" aria-hidden="true">•</span>
-                        <a href="nosotros.html" class="nav-link">NOSOTROS</a><span class="nav-dot" aria-hidden="true">•</span>
                         <a href="servicios.html" class="nav-link">SERVICIOS</a><span class="nav-dot" aria-hidden="true">•</span>
+                        <a href="tecnicos.html" class="nav-link">TÉCNICOS</a><span class="nav-dot" aria-hidden="true">•</span>
+                        <a href="tienda.html" class="nav-link">TIENDA CHAPA</a><span class="nav-dot" aria-hidden="true">•</span>
                         <a href="cobertura.html" class="nav-link">COBERTURA</a><span class="nav-dot" aria-hidden="true">•</span>
-                        <a href="soporte.html" class="nav-link">SOPORTE</a><span class="nav-dot" aria-hidden="true">•</span>
-                        <a href="tienda.html" class="nav-link">TIENDA CHAPA</a>
-                        <div class="mobile-nav-footer"><a href="https://wa.me/51998204667?text=Hola%20Chapa%20Tu%20T%C3%A9cnico,%20necesito%20atenci%C3%B3n%20de%20emergencia" target="_blank" rel="noopener noreferrer" class="btn-emergency-mobile"><img src="img/icons/whatsapp.svg" alt="" width="20" height="20"> EMERGENCIA 24/7</a></div>
+                        <a href="soporte.html" class="nav-link">AYUDA</a>
+                        <div class="mobile-nav-footer"><button type="button" class="btn-emergency-mobile" data-emergencia aria-haspopup="dialog"><span aria-hidden="true">⚡</span> EMERGENCIA 24/7</button></div>
                     </nav>
                     <form class="search-bar" role="search" action="servicios.html" method="get">
                         <button type="submit" class="search-btn search-btn-submit" aria-label="Buscar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
@@ -90,18 +89,20 @@
                     </form>
                 </div>
                 <div class="header-actions">
+                    <button type="button" class="btn-emergencia" data-emergencia aria-haspopup="dialog" aria-label="Emergencia 24/7"><span aria-hidden="true">⚡</span><span class="btn-emergencia-text">Emergencia 24/7</span><span class="btn-emergencia-short" aria-hidden="true">24/7</span></button>
                     <div class="header-account-wrap" id="header-account-wrap">
                         <a href="login.html" class="header-account" id="header-account-btn" aria-haspopup="menu" aria-expanded="false" title="Iniciar sesión" aria-label="Iniciar sesión o acceder a mi cuenta"><img src="img/icon-cuenta.svg" alt="" width="36" height="36" class="account-icon"><span class="account-text">INICIAR SESIÓN</span></a>
                         <div class="header-account-menu" id="header-account-menu" role="menu" aria-label="Menú de usuario" hidden>
                             <div class="menu-user-info"><span class="menu-user-name" id="menu-user-name">Usuario</span><span class="menu-user-email" id="menu-user-email">usuario@chapatutecnico.pe</span></div>
                             <hr class="menu-divider">
-                            <a href="cuenta.html" class="menu-item" role="menuitem"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg> Mi Cuenta</a>
-                            <a href="mensajes.html" class="menu-item" role="menuitem"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg> Notificaciones</a>
-                            <button type="button" class="menu-item menu-item-logout" id="btn-header-logout" role="menuitem"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg> Cerrar Sesión</button>
+                            <a href="cuenta.html" class="menu-item" role="menuitem"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg> Mi cuenta</a>
+                            <a href="cuenta.html" class="menu-item" role="menuitem"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg> Mis servicios y pedidos</a>
+                            <a href="mensajes.html" class="menu-item" role="menuitem"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg> Mensajes</a>
+                            <button type="button" class="menu-item menu-item-logout" id="btn-header-logout" role="menuitem"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg> Cerrar sesión</button>
                         </div>
                     </div>
                     <a href="mensajes.html" class="icon-link header-notif" aria-label="Notificaciones y mensajes" title="Notificaciones"><img src="img/111.svg" alt="" width="38" height="38"></a>
-                    <a href="carrito.html" class="icon-link icon-cart" aria-label="Mi Carrito" title="Mi Carrito"><img src="img/222.svg" alt="" width="38" height="38"></a>
+                    <a href="carrito.html" class="icon-link icon-cart" aria-label="Carrito de Tienda Chapa" title="Carrito de Tienda Chapa"><img src="img/222.svg" alt="" width="38" height="38"></a>
                     <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navbar"><span class="menu-toggle-bar"></span><span class="menu-toggle-bar"></span><span class="menu-toggle-bar"></span></button>
                 </div>
             </div>
@@ -111,13 +112,21 @@
         <script src="meta-pixel.js" defer></script>
         <div class="hero-static-content">
             <div class="container hero-title-container">
-                <h1>SERVICIO TÉCNICO DE<br><span class="highlight">CONFIANZA<br>PARA TU HOGAR</span></h1>
-                <div class="hero-crosses left-crosses" aria-hidden="true">+++<br>+++++<br>+++</div>
-                <div class="hero-crosses right-crosses" aria-hidden="true">+++<br>+++++<br>+++</div>
+                <h1>Técnicos verificados<br><span class="highlight">a domicilio en Lima,</span><br>hoy mismo</h1>
+                <p class="hero-lead">Electricistas, gasfiteros y 10 especialidades más. Ves el precio antes de empezar y pagas protegido.</p>
+                <div class="hero-cta-row">
+                    <a href="servicios.html" class="hero-cta-primary">Solicitar técnico</a>
+                    <button type="button" class="hero-cta-secondary" data-emergencia aria-haspopup="dialog"><span aria-hidden="true">⚡</span> Emergencia 24/7</button>
+                </div>
+                <ul class="hero-trust" aria-label="Garantías">
+                    <li>✓ Identidad y antecedentes verificados</li>
+                    <li>✓ Cotización clara, sin sorpresas</li>
+                    <li>✓ 30 días de garantía</li>
+                </ul>
             </div>
         </div>
         <section class="hero-carousel-section" aria-label="Servicios destacados">
-            <h2 class="sr-only">Servicios Técnicos Destacados</h2>
+            <h2 class="hero-carousel-title container">¿Qué necesitas arreglar? <a href="servicios.html" class="hero-carousel-all">Ver los 12 servicios →</a></h2>
             <div class="hero-carousel-container" aria-busy="true">
                 <div class="hero-carousel-skeleton" id="hero-carousel-skeleton" aria-hidden="true">
                     <div class="skeleton-card"><div class="skeleton-shimmer"></div><div class="skeleton-label"></div></div>
@@ -128,64 +137,66 @@
                 <button class="hero-arrow prev" id="hero-prev" aria-label="Servicio anterior" type="button">&#10094;</button>
                 <div class="hero-carousel-viewport" id="hero-carousel-viewport">
                     <div class="hero-carousel-track" id="hero-carousel-track">
-                        <a href="404.html" class="hero-card" data-service="blanca"><picture><source srcset="img/blanca.webp" type="image/webp"><img src="img/blanca.webp" alt="Servicio técnico de línea blanca y electrodomésticos" width="310" height="225" loading="eager"></picture><div class="hero-card-overlay"><p>SERVICIO DE</p><h3>LÍNEA BLANCA</h3></div></a>
-                        <a href="404.html" class="hero-card" data-service="gasfiteria"><picture><source srcset="img/gasfitero.webp" type="image/webp"><img src="img/gasfitero.webp" alt="Servicio de gasfitería profesional en Lima" width="310" height="225" loading="lazy"></picture><div class="hero-card-overlay"><p>SERVICIO DE</p><h3>GASFITERÍA</h3></div></a>
-                        <a href="404.html" class="hero-card" data-service="carpinteria"><picture><source srcset="img/carpintero.webp" type="image/webp"><img src="img/carpintero.webp" alt="Servicio de carpintería y muebles a medida" width="310" height="225" loading="lazy"></picture><div class="hero-card-overlay"><p>SERVICIO DE</p><h3>CARPINTERÍA</h3></div></a>
-                        <a href="lista-tecnicos.html" class="hero-card" data-service="electricidad"><picture><source srcset="img/electricista.webp" type="image/webp"><img src="img/electricista.webp" alt="Servicio de electricidad residencial y comercial" width="310" height="225" loading="lazy"></picture><div class="hero-card-overlay"><p>SERVICIO DE</p><h3>ELECTRICIDAD</h3></div></a>
-                        <a href="404.html" class="hero-card" data-service="cerrajeria"><picture><source srcset="img/cerrajero.webp" type="image/webp"><img src="img/cerrajero.webp" alt="Servicio de cerrajería de emergencia 24 horas" width="310" height="225" loading="lazy"></picture><div class="hero-card-overlay"><p>SERVICIO DE</p><h3>CERRAJERÍA</h3></div></a>
+                        <a href="servicio.html?tipo=linea-blanca" class="hero-card" data-service="blanca"><picture><source srcset="img/blanca.webp" type="image/webp"><img src="img/blanca.webp" alt="Servicio técnico de línea blanca y electrodomésticos" width="310" height="225" loading="eager"></picture><div class="hero-card-overlay"><p>SERVICIO DE</p><h3>LÍNEA BLANCA</h3></div></a>
+                        <a href="servicio.html?tipo=gasfiteria" class="hero-card" data-service="gasfiteria"><picture><source srcset="img/gasfitero.webp" type="image/webp"><img src="img/gasfitero.webp" alt="Servicio de gasfitería profesional en Lima" width="310" height="225" loading="lazy"></picture><div class="hero-card-overlay"><p>SERVICIO DE</p><h3>GASFITERÍA</h3></div></a>
+                        <a href="servicio.html?tipo=carpinteria" class="hero-card" data-service="carpinteria"><picture><source srcset="img/carpintero.webp" type="image/webp"><img src="img/carpintero.webp" alt="Servicio de carpintería y muebles a medida" width="310" height="225" loading="lazy"></picture><div class="hero-card-overlay"><p>SERVICIO DE</p><h3>CARPINTERÍA</h3></div></a>
+                        <a href="servicio.html?tipo=electricidad" class="hero-card" data-service="electricidad"><picture><source srcset="img/electricista.webp" type="image/webp"><img src="img/electricista.webp" alt="Servicio de electricidad residencial y comercial" width="310" height="225" loading="lazy"></picture><div class="hero-card-overlay"><p>SERVICIO DE</p><h3>ELECTRICIDAD</h3></div></a>
+                        <a href="servicio.html?tipo=cerrajeria" class="hero-card" data-service="cerrajeria"><picture><source srcset="img/cerrajero.webp" type="image/webp"><img src="img/cerrajero.webp" alt="Servicio de cerrajería de emergencia 24 horas" width="310" height="225" loading="lazy"></picture><div class="hero-card-overlay"><p>SERVICIO DE</p><h3>CERRAJERÍA</h3></div></a>
                     </div>
                 </div>
                 <button class="hero-arrow next" id="hero-next" aria-label="Servicio siguiente" type="button">&#10095;</button>
             </div>
         </section>
     </div>
-    <main>
+    <main id="main-content" tabindex="-1">
         <section class="benefits" aria-label="Beneficios">
             <h2 class="sr-only">Beneficios de elegir Chapa Tu Técnico</h2>
             <div class="container benefits-container">
-                <div class="benefit-item"><img src="img/escudo.svg" alt="Técnicos identificados y verificados" width="48" height="48"><h3>TÉCNICOS<br>IDENTIFICADOS:</h3><p>"Todo nuestro personal cuenta con antecedentes verificados".</p></div>
-                <div class="benefit-item"><img src="img/dollar.svg" alt="Precios transparentes sin costos ocultos" width="48" height="48"><h3>PRECIOS<br>TRANSPARENTES:</h3><p>"Cotizaciones claras antes de iniciar el trabajo, sin sorpresas".</p></div>
-                <div class="benefit-item"><img src="img/check.svg" alt="Garantía de servicio asegurada" width="48" height="48"><h3>GARANTÍA<br>ASEGURADA:</h3><p>"Todos los trabajos cuentan con respaldo y garantía de la plataforma".</p></div>
+                <div class="benefit-item"><img src="img/escudo.svg" alt="Técnicos identificados y verificados" width="48" height="48"><h3>Técnicos identificados</h3><p>Todo nuestro personal tiene identidad y antecedentes verificados.</p></div>
+                <div class="benefit-item"><img src="img/dollar.svg" alt="Precios transparentes sin costos ocultos" width="48" height="48"><h3>Precios transparentes</h3><p>Cotizaciones claras antes de empezar el trabajo, sin sorpresas.</p></div>
+                <div class="benefit-item"><img src="img/check.svg" alt="Garantía de servicio asegurada" width="48" height="48"><h3>Garantía asegurada</h3><p>Todos los trabajos tienen 30 días de garantía de la plataforma.</p></div>
+            </div>
+        </section>
+        <section class="como-funciona" id="como-funciona" aria-labelledby="como-funciona-title">
+            <div class="container">
+                <h2 class="section-title" id="como-funciona-title">Cómo funciona</h2>
+                <ol class="cf-steps">
+                    <li><strong>Cuéntanos el problema</strong><span>Elige la especialidad y al técnico. Pedir la cotización es gratis.</span></li>
+                    <li><strong>Recibe una cotización clara</strong><span>El técnico te responde por chat con un precio cerrado, antes de ir.</span></li>
+                    <li><strong>Paga protegido</strong><span>El técnico recibe tu pago solo cuando confirmas que todo quedó bien.</span></li>
+                </ol>
+                <p class="cf-cta"><a href="servicios.html" class="hero-cta-primary">Solicitar técnico</a></p>
             </div>
         </section>
         <section class="offers-section">
-            <div class="container"><h2 class="section-title">OFERTAS DEL MES</h2></div>
+            <div class="container"><h2 class="section-title">Ofertas del mes</h2></div>
             <div class="offers">
                 <button class="carousel-arrow prev" aria-label="Oferta anterior">&#10094;</button>
                 <div class="offers-text">
                     <h3>CELEBREMOS<br>JUNTOS LA<br>SEMANA DEL<br>GASFITERO</h3>
                     <p class="discount"><span class="percent">50 %</span><span class="desc">DE DESCUENTO</span></p>
-                    <a href="solicitud.html" class="btn-solicitar-oferta" aria-label="Cotizar servicio técnico para el hogar">Solicitar Servicio a Domicilio</a>
+                    <a href="tecnicos.html?servicio=gasfiteria" class="btn-solicitar-oferta" aria-label="Ver gasfiteros disponibles con la oferta del mes">Ver gasfiteros disponibles</a>
                 </div>
                 <button class="carousel-arrow next" aria-label="Oferta siguiente">&#10095;</button>
             </div>
         </section>
-        <section class="services">
+        <section class="resenas" aria-labelledby="resenas-title">
             <div class="container">
-                <h2 class="section-title">Técnicos a Domicilio en Lima</h2>
-                <h3 class="section-subtitle-seo">Asistencia Técnica para el Hogar</h3>
-                <div class="services-grid">
-                    <article class="service-card"><picture><source srcset="img/electricista-1.webp" type="image/webp"><img src="img/electricista-1.webp" alt="Servicio de Electricidad residencial y comercial" width="300" height="306" loading="lazy"></picture><div class="service-info"><h3>Servicio de Electricidad</h3><a href="lista-tecnicos.html" aria-label="Solicitar servicio de Electricidad - Ver técnicos disponibles" class="btn-solicitar">Solicitar</a></div></article>
-                    <article class="service-card"><picture><source srcset="img/gasfitero-1.webp" type="image/webp"><img src="img/gasfitero-1.webp" alt="Servicio de Gasfitería profesional en Lima" width="300" height="306" loading="lazy"></picture><div class="service-info"><h3>Servicio de Gasfitería</h3><a href="404.html" class="btn-solicitar" aria-label="Solicitar servicio de Gasfitería profesional en Lima">Solicitar</a></div></article>
-                    <article class="service-card"><picture><source srcset="img/carpintero.webp" type="image/webp"><img src="img/carpintero.webp" alt="Servicio de Carpintería y acabados" width="300" height="306" loading="lazy"></picture><div class="service-info"><h3>Servicio de Carpintería</h3><a href="404.html" class="btn-solicitar" aria-label="Solicitar servicio de Carpintería y acabados">Solicitar</a></div></article>
-                    <article class="service-card"><picture><source srcset="img/cerrajero.webp" type="image/webp"><img src="img/cerrajero.webp" alt="Servicio de Cerrajería 24 horas" width="300" height="306" loading="lazy"></picture><div class="service-info"><h3>Servicio de Cerrajería</h3><a href="404.html" class="btn-solicitar" aria-label="Solicitar servicio de Cerrajería 24 horas">Solicitar</a></div></article>
-                    <article class="service-card"><picture><source srcset="img/vidriero.webp" type="image/webp"><img src="img/vidriero.webp" alt="Servicio de Vidriería e instalaciones" width="300" height="306" loading="lazy"></picture><div class="service-info"><h3>Servicio de Vidriería</h3><a href="404.html" class="btn-solicitar" aria-label="Solicitar servicio de Vidriería e instalaciones">Solicitar</a></div></article>
-                    <article class="service-card"><picture><source srcset="img/sistemas.webp" type="image/webp"><img src="img/sistemas.webp" alt="Servicio de Soporte en Informática y Redes" width="300" height="306" loading="lazy"></picture><div class="service-info"><h3>Servicio de Informática</h3><a href="404.html" class="btn-solicitar" aria-label="Solicitar servicio de Informática y Redes">Solicitar</a></div></article>
+                <h2 class="section-title" id="resenas-title">Lo que dicen nuestros clientes</h2>
+                <div class="resenas-grid">
+                    <figure class="resena"><blockquote>"Llegó en 40 minutos, me explicó qué había fallado en el tablero y dejó todo limpio."</blockquote><figcaption><span class="resena-stars" aria-label="5 de 5 estrellas">★★★★★</span> María G. · Surco · Electricidad</figcaption></figure>
+                    <figure class="resena"><blockquote>"El precio fue el de la cotización. Sin sorpresas al final."</blockquote><figcaption><span class="resena-stars" aria-label="5 de 5 estrellas">★★★★★</span> Carmen R. · Miraflores · Gasfitería</figcaption></figure>
+                    <figure class="resena"><blockquote>"Me quedé afuera a las 11 p. m. y en media hora estaba adentro."</blockquote><figcaption><span class="resena-stars" aria-label="4 de 5 estrellas">★★★★<span aria-hidden="true" class="resena-off">★</span></span> Jorge T. · San Borja · Cerrajería</figcaption></figure>
                 </div>
-                <p class="ver-mas-container"><a href="servicios.html" class="ver-mas" aria-label="Ver catálogo completo de servicios técnicos en Lima">Ver Catálogo Completo de Servicios</a></p>
             </div>
         </section>
-        <section class="why-us" id="porque-elegirnos">
-            <div class="container">
-                <h2 class="section-title">POR QUÉ ELEGIRNOS</h2>
-                <div class="why-us-content">
-                    <picture><source srcset="img/familia.webp" type="image/webp"><img src="img/familia.webp" alt="Equipo de técnicos profesionales de Chapa Tu Técnico" width="560" height="363" loading="lazy"></picture>
-                    <div class="why-us-text">
-                        <p>Porque sabemos que encontrar a un especialista que pueda brindarte <span class="highlight-red">SEGURIDAD</span>, <span class="highlight-red">CONFIANZA</span> y <span class="highlight-red">CALIDAD</span> es muchas veces complicado</p>
-                        <p>Por eso, nuestra empresa busca conectarte con verdaderos <span class="highlight-red">PROFESIONALES</span></p>
-                        <p>¡Tú tienes el problema, nosotros te conectamos con la persona indicada para solucionarlo!</p>
-                    </div>
+        <section class="tienda-teaser" aria-labelledby="tienda-teaser-title">
+            <div class="container tienda-teaser-inner">
+                <div>
+                    <h2 class="section-title" id="tienda-teaser-title">Tienda Chapa</h2>
+                    <p>Herramientas y materiales con envío a todo Lima en 2 a 5 días hábiles. Y si lo necesitas, un técnico te lo instala.</p>
                 </div>
+                <a href="tienda.html" class="hero-cta-secondary">Ver herramientas</a>
             </div>
         </section>
     </main>

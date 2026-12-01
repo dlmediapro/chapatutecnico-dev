@@ -118,3 +118,36 @@ Replicada con fidelidad estricta al Frame **NOSOTROS** de Figma (`id: 1232:246`)
      - Botón primario: `Volver al inicio` (outline translúcido).
      - Botón secundario: `Ver servicios` (fondo blanco, texto `#423f53`).
 
+
+---
+
+## 9. Reglas del sistema (Fase 3 del rediseño, 01/12/2026)
+
+Los tokens viven en `styles.css` (bloque "Sistema de diseño") y todas las vistas los usan.
+
+### Color con significado (un color = una función)
+
+| Token | Valor | Uso | Contraste |
+|---|---|---|---|
+| `--color-primary` | `#5fd068` con texto `--color-on-primary` `#062016` | **La** acción principal de cada pantalla: Solicitar técnico, Ver técnicos, Aceptar cotización, Ya pagué, Ir a pagar, Añadir al carrito (en la ficha) | ≈ 8,9 : 1 (AA ✔) |
+| `--color-emergency` | `#e8532b` | **Solo** Emergencia 24/7 (efecto Von Restorff: lo distinto se recuerda) | texto blanco, grande |
+| Contorno blanco | `rgba(255,255,255,.35–.85)` | Acción secundaria (Pedir un ajuste, Seguir comprando, Ver herramientas) | — |
+| `--color-link` | `#53c8f7` | Enlaces y migas de pan | ≈ 9 : 1 |
+| Verde de estado | `#34d399` sobre fondo oscuro | Sellos "Verificado", "Disponible hoy", estados cumplidos | — |
+
+> Antes había cuatro verdes (`#5fd068`, `#288133`, `#00e599`, `#10b981`) y el naranja se usaba también como botón principal. El texto blanco sobre `#10b981` tenía 2,5 : 1 (no cumplía WCAG AA).
+
+### Tipografía
+
+- Solo **Oswald** (títulos, precios, números) y **Raleway** (texto, botones, formularios). Los campos de formulario heredan la fuente (`input, select, textarea { font: inherit }`).
+- **Títulos en minúsculas normales** ("Mi carrito", "Ofertas del mes"). Las mayúsculas quedan para etiquetas cortas: menú, sellos, chips y pasos.
+- Escala: `--fs-h1` `clamp(2rem, 4.6vw, 3.6rem)` · `--fs-h2` `clamp(1.4rem, 2.4vw, 1.9rem)` · `--fs-h3` `1.15rem` · texto `--fs-md` 16 px · mínimo `--fs-xs` 13 px.
+
+### Espaciado y bordes
+
+- Escala de 8 pt: `--space-1` 4 · `--space-2` 8 · `--space-3` 16 · `--space-4` 24 · `--space-5` 32 · `--space-6` 48.
+- Bordes: `--radius-sm` 8 · `--radius-md` 12 · `--radius-lg` 16 (tarjetas) · `--radius-pill` 999 (botones de acción).
+
+### Una sola fuente de estilos
+
+`views.css` (244 KB, ninguna página lo cargaba) se eliminó. Cada página carga `styles.css` + su hoja de `css/views/`. Las pantallas del flujo comparten `css/views/flujo.css`.

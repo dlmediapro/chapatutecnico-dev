@@ -8,20 +8,20 @@
     var MOCK_JOBS = [
         {
             id: 1,
-            solicitudId: 'CT-2026-084',
-            category: 'Plomeria',
+            solicitudId: 'CTT-804',
+            category: 'Electricista',
             tag: 'Nuevo',
             tagClass: 'pill-tag-cyan',
-            iconSvg: '<path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/>',
-            title: 'Reparación de fuga de agua',
-            desc: 'Se presenta una fuga en el lavadero de la cocina. El agua sale por la parte inferior del mueble.',
-            location: 'Miraflores',
-            time: 'Hoy, 10:00 a. m.',
-            price: 'S/ 80 - 120'
+            iconSvg: '<path d="M7 2v11h3v9l7-12h-4l4-8z"/>',
+            title: 'Cortocircuito en tablero eléctrico',
+            desc: 'María G.: se produjo un chispazo y se fue la luz en la cocina. Urgente, hoy.',
+            location: 'Santiago de Surco',
+            time: 'Hoy, lo antes posible',
+            price: 'Cotización sugerida: S/ 85'
         },
         {
             id: 2,
-            solicitudId: 'CT-2026-085',
+            solicitudId: 'CTT-805',
             category: 'Electricista',
             tag: 'Nuevo',
             tagClass: 'pill-tag-cyan',
@@ -30,20 +30,20 @@
             desc: 'Se necesita instalar una luminaria de techo en la sala. Ya cuenta con el punto eléctrico.',
             location: 'Surco',
             time: 'Hoy, 2:00 p. m.',
-            price: 'S/ 60 - 100'
+            price: 'Cotización sugerida: S/ 80 - 100'
         },
         {
             id: 3,
-            solicitudId: 'CT-2026-086',
-            category: 'Gasfiteria',
+            solicitudId: 'CTT-806',
+            category: 'Electricista',
             tag: 'Ninguno',
             tagClass: 'pill-tag-yellow',
             iconSvg: '<path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/>',
-            title: 'Mantenimiento de terma',
-            desc: 'La terma no calienta correctamente. Se requiere revisión y mantenimiento general.',
+            title: 'Revisión de pozo a tierra',
+            desc: 'Se necesita medir el pozo a tierra de una casa y emitir el certificado.',
             location: 'San Isidro',
             time: 'Mañana, 5:00 p. m.',
-            price: 'S/ 90 - 130'
+            price: 'Cotización sugerida: S/ 120 - 150'
         }
     ];
 
@@ -69,17 +69,17 @@
                 if (fullName) {
                     return {
                         name: fullName,
-                        specialty: p.specialty || p.especialidad || 'Revisa y administra tus solicitudes de trabajo',
-                        rating: p.rating || '9.5',
+                        specialty: p.specialty || p.especialidad || 'Maestro electricista · revisa y responde tus solicitudes',
+                        rating: p.rating || '4.5★',
                         stats: p.stats || { newRequests: 5, inProgress: 3, completed: 15 }
                     };
                 }
             }
         } catch (_) {}
         return {
-            name: 'Rodrigo Rojas',
-            specialty: 'Revisa y administra tus solicitudes de trabajo',
-            rating: '9.5',
+            name: 'Roberto Rojas',
+            specialty: 'Maestro electricista · revisa y responde tus solicitudes',
+            rating: '4.5★',
             stats: { newRequests: 5, inProgress: 3, completed: 15 }
         };
     }

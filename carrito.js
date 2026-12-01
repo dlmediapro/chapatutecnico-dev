@@ -103,44 +103,15 @@
   ];
 
   // Estado inicial seed si el usuario nunca ha agregado nada
-  var SEED_CART = [
-    {
-      id: 'srv-electricidad-roberto',
-      tipo: 'servicio',
-      nombre: 'Instalación y Mantenimiento Eléctrico Residencial',
-      tecnico: 'Roberto Rojas',
-      especialidad: 'Electricista Certificado SENATI',
-      badge: 'Verificado PNP • SAT',
-      precio: 200.00,
-      cantidad: 1,
-      imagen: 'assets/img/tecnicos/roberto-rojas.webp',
-      alt: 'Roberto Rojas técnico electricista calificado',
-      distrito: 'Miraflores / San Isidro / Lima Metropolitana',
-      horario: 'Hoy • Turno estimado 2:00 PM'
-    },
-    {
-      id: 'prod-taladro-dewalt',
-      tipo: 'producto',
-      nombre: 'Taladro Percutor DWD024K',
-      marca: 'DeWalt Industrial',
-      precio: 279.90,
-      cantidad: 1,
-      imagen: 'assets/img/productos/taladro.webp',
-      alt: 'Taladro Percutor DWD024K profesional DeWalt',
-      stock: 'En stock'
-    },
-    {
-      id: 'prod-wincha-truper',
-      tipo: 'producto',
-      nombre: 'Wincha Contra Impactos 8m Truper',
-      marca: 'Truper Expert',
-      precio: 39.90,
-      cantidad: 1,
-      imagen: 'assets/img/productos/wincha.webp',
-      alt: 'Wincha contra impactos 8 metros cinta negra Truper',
-      stock: 'En stock'
-    }
-  ];
+  // Fuente única de datos: mismos nombres, fotos y precios que la tienda y la ficha.
+  if (window.ChapaData) {
+    PRODUCTOS_FIGMA = window.ChapaData.productos.map(function (p) {
+      return { id: p.id, tipo: 'producto', nombre: p.nombre, marca: p.marca, precio: p.precio, imagen: p.imagen, alt: p.nombre + ' ' + p.marca, stock: 'En stock' };
+    });
+  }
+
+  // El carrito arranca vacío: llenarlo solo sería un patrón oscuro (producto colado en la cesta).
+  var SEED_CART = [];
 
   // Cupones activos admitidos
   var CUPONES = {
@@ -167,7 +138,11 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(SEED_CART));
         return SEED_CART.slice();
       }
-      return JSON.parse(raw) || [];
+      var cart = JSON.parse(raw) || [];
+      // Los servicios no van al carrito (se pagan al aceptar la cotización): se limpian datos antiguos.
+      var soloProductos = cart.filter(function (it) { return it.tipo !== 'servicio'; });
+      if (soloProductos.length !== cart.length) localStorage.setItem(STORAGE_KEY, JSON.stringify(soloProductos));
+      return soloProductos;
     } catch (e) {
       console.warn('Error leyendo localStorage:', e);
       return SEED_CART.slice();
@@ -204,7 +179,23 @@
   }
 
   // Notificador accesible Toast
-  function showToast(mensaje, tipo) {
+  // Toast con acción opcional (p. ej. "Deshacer"): deshacer es mejor que pedir confirmación (Nielsen #3).
+  function showToastAccion(mensaje, etiqueta, accion) {
+    showToast(mensaje, 'success', 6000);
+    var toast = document.getElementById('chapa-toast');
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chapa-toast-accion';
+    b.textContent = etiqueta;
+    b.addEventListener('click', function () {
+      accion();
+      toast.className = 'chapa-toast';
+    });
+    toast.appendChild(document.createTextNode(' '));
+    toast.appendChild(b);
+  }
+
+  function showToast(mensaje, tipo, duracion) {
     var toast = document.getElementById('chapa-toast');
     if (!toast) {
       toast = document.createElement('div');
@@ -219,7 +210,7 @@
     clearTimeout(toast._timeout);
     toast._timeout = setTimeout(function () {
       toast.className = 'chapa-toast';
-    }, 3200);
+    }, duracion || 3200);
   }
 
   // Anunciador accesible para lectores de pantalla
@@ -354,7 +345,8 @@
     });
 
     var subtotalGeneral = subtotalServicios + subtotalProductos;
-    var costoEnvio = 0.00; // Desplazamiento Lima Promoción S/ 0.00
+    var ENVIO = (window.ChapaData && window.ChapaData.envio) || { costo: 15, gratisDesde: 300 };
+    var costoEnvio = (subtotalGeneral === 0 || subtotalGeneral >= ENVIO.gratisDesde) ? 0 : ENVIO.costo;
 
     var coupon = getAppliedCoupon();
     var montoDescuento = 0;
@@ -373,7 +365,12 @@
     if (itemsCountEl) itemsCountEl.textContent = totalItemsCount;
     if (subtotalSrvEl) subtotalSrvEl.textContent = 'S/ ' + subtotalServicios.toFixed(2);
     if (subtotalProdEl) subtotalProdEl.textContent = 'S/ ' + subtotalProductos.toFixed(2);
-    if (envioEl) envioEl.textContent = 'GRATIS';
+    if (envioEl) {
+      envioEl.textContent = costoEnvio === 0 ? 'GRATIS' : 'S/ ' + costoEnvio.toFixed(2);
+      envioEl.classList.toggle('val-green', costoEnvio === 0);
+    }
+    var envioTip = document.getElementById('sum-envio-tip');
+    if (envioTip) envioTip.textContent = costoEnvio === 0 ? '2–5 días' : 'Gratis desde S/ ' + ENVIO.gratisDesde;
     if (totalValEl) totalValEl.textContent = 'S/ ' + totalFinal.toFixed(2);
 
     // Actualizar también la insignia fija del header
@@ -440,15 +437,25 @@
         cart.splice(itemIndex, 1);
         saveCart(cart);
         renderCart();
-        showToast('"' + itemEliminado.nombre + '" eliminado del carrito', 'success');
-        announceSR(itemEliminado.nombre + ' eliminado del carrito');
+        avisarEliminado(itemEliminado, itemIndex);
       }, 240);
     } else {
       cart.splice(itemIndex, 1);
       saveCart(cart);
       renderCart();
-      showToast('"' + itemEliminado.nombre + '" eliminado del carrito', 'success');
+      avisarEliminado(itemEliminado, itemIndex);
     }
+  }
+
+  function avisarEliminado(item, posicion) {
+    announceSR(item.nombre + ' eliminado del carrito. Puedes deshacerlo.');
+    showToastAccion('"' + item.nombre + '" eliminado del carrito.', 'Deshacer', function () {
+      var c = getCart();
+      c.splice(Math.min(posicion, c.length), 0, item);
+      saveCart(c);
+      renderCart();
+      announceSR(item.nombre + ' volvió al carrito');
+    });
   }
 
   // Agregar producto desde la cuadrícula de Venta Cruzada (Frame 1331:265)

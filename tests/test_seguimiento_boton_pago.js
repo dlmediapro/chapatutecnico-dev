@@ -1,9 +1,19 @@
+/**
+ * Fase 1 del rediseño UX: UN SOLO momento de pago.
+ * - El pago del servicio vive en el Paso 3 (reserva.html).
+ * - Seguimiento (Paso 4) ya no cobra: solo informa el estado.
+ * - El monto sale de la cotización (js/data/demo.js) y es el mismo en todo el flujo.
+ */
 const fs = require('fs');
 const path = require('path');
 
 const rootDir = path.resolve(__dirname, '..');
-const html = fs.readFileSync(path.join(rootDir, 'seguimiento.html'), 'utf8');
-const css = fs.readFileSync(path.join(rootDir, 'views.css'), 'utf8');
+const leer = (f) => fs.readFileSync(path.join(rootDir, f), 'utf8');
+const seguimiento = leer('seguimiento.html');
+const seguimientoJs = leer('js/seguimiento.js');
+const reserva = leer('reserva.html');
+const reservaJs = leer('js/reserva.js');
+const demo = leer('js/data/demo.js');
 
 let passed = 0;
 let total = 0;
@@ -20,85 +30,72 @@ function assertTest(name, condition, errorDetail = '') {
 }
 
 console.log('====================================================');
-console.log('🧪 VERIFICACIÓN SEGUIMIENTO: BOTÓN DE PAGO Y UX');
+console.log('🧪 VERIFICACIÓN: UN SOLO MOMENTO DE PAGO (Paso 3)');
 console.log('====================================================\n');
 
-// 1. Integración del botón principal de pago
+// 1. Seguimiento ya no cobra
 assertTest(
-  'seguimiento.html contiene el botón principal de pago con id btn-confirmar-pago',
-  html.includes('id="btn-confirmar-pago"') && html.includes('class="btn-confirmar-pago"'),
-  'No se encontró el botón con id btn-confirmar-pago'
+  'seguimiento.html NO contiene botón ni métodos de pago',
+  !seguimiento.includes('btn-confirmar-pago') && !seguimiento.includes('data-method='),
+  'Seguimiento aún muestra un botón o métodos de pago'
+);
+assertTest(
+  'seguimiento.html es el Paso 4 del indicador de 5 pasos',
+  seguimiento.includes('data-stepper="4"'),
+  'Falta data-stepper="4"'
+);
+assertTest(
+  'seguimiento.html muestra estado con línea de tiempo y región aria-live',
+  seguimiento.includes('id="seg-timeline"') && seguimiento.includes('aria-live="polite"'),
+  'Falta la línea de tiempo o el aviso accesible'
+);
+assertTest(
+  'Chat y Llamar son acciones secundarias en seguimiento',
+  seguimiento.includes('id="seg-chat"') && seguimiento.includes('id="seg-llamar"') && seguimiento.includes('flow-btn-secondary'),
+  'Faltan las acciones de chat/llamar'
+);
+assertTest(
+  'El mapa usa OpenStreetMap con atribución (sin la marca KEY REQUIRED)',
+  seguimientoJs.includes('tile.openstreetmap.org') && seguimientoJs.includes('OpenStreetMap') && !seguimientoJs.includes('cartocdn'),
+  'El mapa no usa OSM con atribución'
 );
 
+// 2. El pago vive en el Paso 3
 assertTest(
-  'seguimiento.html contiene el contenedor de feedback accesible aria-live',
-  html.includes('id="payment-feedback-msg"') && html.includes('aria-live="polite"'),
-  'Falta payment-feedback-msg o aria-live="polite"'
+  'reserva.html es el Paso 3 y ofrece Yape, Plin, Tarjeta y Efectivo',
+  reserva.includes('data-stepper="3"') &&
+  ['yape', 'plin', 'tarjeta', 'efectivo'].every((m) => reserva.includes(`value="${m}"`)),
+  'Faltan métodos de pago o el indicador del Paso 3'
+);
+assertTest(
+  'En computadora se muestra el QR; en el celular, número y monto para copiar',
+  reserva.includes('pay-only-desktop') && reserva.includes('pay-only-mobile') && reserva.includes('img/pago/qr-demo.svg') && reserva.includes('data-copy="numero"'),
+  'Falta la alternativa móvil al QR'
+);
+assertTest(
+  'El QR de pago de demostración existe',
+  fs.existsSync(path.join(rootDir, 'img/pago/qr-demo.svg')),
+  'No existe img/pago/qr-demo.svg'
+);
+assertTest(
+  'reserva.js valida la tarjeta con errores junto al campo y confirma la reserva',
+  reservaJs.includes('aria-invalid') && reservaJs.includes("estado: 'Confirmada'") && reservaJs.includes("location.href = 'seguimiento.html'"),
+  'reserva.js no valida o no confirma'
+);
+assertTest(
+  'Mensaje de pago protegido visible',
+  reserva.includes('Pago protegido'),
+  'Falta el mensaje de pago protegido'
 );
 
-// 2. Jerarquía visual: Chat y Llamar en estilo secundario
+// 3. Un solo precio
 assertTest(
-  'Los botones de Chat y Llamar están en .tracking-secondary-actions como .btn-secondary-action',
-  html.includes('class="tracking-secondary-actions"') &&
-  html.includes('class="btn-secondary-action btn-secondary-chat"') &&
-  html.includes('class="btn-secondary-action btn-secondary-call"'),
-  'Los botones de Chat y Llamar no tienen clase btn-secondary-action o tracking-secondary-actions'
+  'La cotización de Roberto (desde S/ 80 + 5) da S/ 85 en la fuente única de datos',
+  /tec\('roberto-rojas'[^\n]*'hoy', 80,/.test(demo) && demo.includes('monto: t.precioDesde + 5'),
+  'La regla de precio cambió'
 );
 
-assertTest(
-  'Los 4 métodos de pago cuentan con data-method correspondiente',
-  html.includes('data-method="yape"') &&
-  html.includes('data-method="plin"') &&
-  html.includes('data-method="culqi"') &&
-  html.includes('data-method="contraentrega"'),
-  'Faltan atributos data-method en botones de pago'
-);
-
-// 3. Lógica JS reactiva y prevención de errores (Heurística #5)
-assertTest(
-  'seguimiento.html define updatePayButtonState() para validar y activar el botón',
-  html.includes('function updatePayButtonState()') && html.includes('payBtn.disabled = false'),
-  'No se encontró updatePayButtonState en seguimiento.html'
-);
-
-assertTest(
-  'seguimiento.html define initPaymentAction() con simulación de 2s y estados asíncronos',
-  html.includes('function initPaymentAction()') && html.includes('is-processing') && html.includes('2000'),
-  'Falta initPaymentAction o temporizador de 2 segundos en seguimiento.html'
-);
-
-// 4. CSS: Fitts, Hick y estados del botón
-assertTest(
-  'views.css define .btn-confirmar-pago con altura mínima de 52px y degradado esmeralda',
-  css.includes('.btn-confirmar-pago') && css.includes('min-height: 52px') && css.includes('#10b981'),
-  'views.css no define .btn-confirmar-pago adecuadamente'
-);
-
-assertTest(
-  'views.css define estados disabled, is-processing y is-success para el botón de pago',
-  css.includes('.btn-confirmar-pago:disabled') &&
-  css.includes('.btn-confirmar-pago.is-processing') &&
-  css.includes('.btn-confirmar-pago.is-success'),
-  'Faltan estados de interacción en views.css'
-);
-
-// 5. Auditoría de Contrastes y Layout Móvil
-assertTest(
-  'views.css incrementa el contraste de stepper-node labels a #cbd5e1 y #ffffff',
-  css.includes('.stepper-node .node-label') && css.includes('color: #cbd5e1;') && css.includes('color: #ffffff;'),
-  'Contraste de etiquetas de stepper no actualizado'
-);
-
-assertTest(
-  'views.css configura orden fluido y mapa responsivo para pantallas móviles',
-  css.includes('.seguimiento-panel-info {\n    order: 1;') || css.includes('.seguimiento-panel-info {\r\n    order: 1;'),
-  'Falta order: 1 para seguimiento-panel-info en media query'
-);
-
-console.log('\n----------------------------------------------------');
-console.log(`Resultados: ${passed}/${total} pruebas pasadas con éxito.`);
-console.log('----------------------------------------------------');
-
-if (passed !== total) {
-  process.exit(1);
-}
+console.log('\n====================================================');
+console.log(`📊 Resultados: ${passed}/${total} pruebas aprobadas.`);
+console.log('====================================================');
+if (passed !== total) process.exit(1);

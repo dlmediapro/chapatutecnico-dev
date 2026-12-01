@@ -174,10 +174,11 @@
 }
 
 .filter-chip.active {
-  background: #00e599;
-  border-color: #00e599;
-  color: #08233b;
+  border-
   font-weight: 700;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-color: var(--color-primary);
 }
 
 .filter-chip-status {
@@ -185,9 +186,10 @@
 }
 
 .filter-chip-status.active {
-  background: #ff9900;
-  border-color: #ff9900;
-  color: #08233b;
+  border-;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-color: var(--color-primary);
 }
 
 /* Grilla de Técnicos (Figma 2x2 - 12 columnas) */
@@ -450,8 +452,6 @@
   min-height: 44px;
   padding: 0 20px;
   border-radius: 8px;
-  background: #288133;
-  color: #ffffff;
   font-family: 'Raleway', sans-serif;
   font-size: 14px;
   font-weight: 700;
@@ -459,8 +459,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(40, 129, 51, 0.3);
   transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: var(--shadow-primary);
 }
 
 .btn-tecnico-contratar:hover,
@@ -573,4 +575,36 @@
   }
 }
 
-
+
+/* ==========================================================================
+   Rediseño Fase 1: tarjeta con foto de perfil (no afiche) + selector de especialidad
+   ========================================================================== */
+.tecnico-top { display: flex; align-items: center; gap: 18px; margin-bottom: 14px; }
+.tecnico-avatar { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 3px solid rgba(0, 229, 153, 0.45); background: #12314f; }
+.tecnico-top-text { display: grid; gap: 4px; min-width: 0; }
+.tecnico-oficio { font-size: 14px; color: #c9d4de; margin: 0; }
+.tecnico-top .tecnico-calificacion { justify-self: start; }
+.tecnico-tags { flex-wrap: wrap; align-items: center; }
+.tecnico-card .badge-verificado, .tecnico-card .badge-status { backdrop-filter: none; }
+.tecnico-descripcion { margin-top: 4px; }
+.tecnicos-select-wrap { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.tecnicos-select { min-height: 48px; padding: 8px 36px 8px 14px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.25); background: #0d2740; color: #fff; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; }
+.tecnicos-select:focus-visible { outline: 3px solid #00e599; outline-offset: 2px; }
+.tecnicos-live-counter { margin: 12px 0 0; }
+.empty-state-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.btn-reset-filters.is-whatsapp { background: #25d366; color: #061b2e; border-color: #25d366; text-decoration: none; }
+.filter-chip { min-height: 44px; }
+@media (max-width: 640px) {
+  .tecnicos-search-row { flex-direction: column; align-items: stretch; }
+  .tecnicos-select-wrap { justify-content: space-between; }
+  .tecnico-avatar { width: 72px; height: 72px; }
+  .tecnico-footer-row { flex-direction: column; align-items: stretch; gap: 14px; }
+  .tecnico-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .tecnico-actions a { justify-content: center; min-height: 48px; }
+}
+
+/* Fase 3: hover único de la acción principal */
+.btn-tecnico-contratar:hover { background: var(--color-primary-hover); color: var(--color-on-primary); }
+
+/* Fase 3: títulos sin mayúsculas forzadas */
+.tecnicos-page-title { text-transform: none; letter-spacing: normal; }

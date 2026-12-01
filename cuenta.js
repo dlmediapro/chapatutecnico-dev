@@ -5,31 +5,33 @@
     'use strict';
 
     // Datos por defecto si no existen en localStorage
+    // Persona de la demo: una sola clienta en toda la web (María González).
     var DEFAULT_PROFILE = {
-        firstname: "Carlos Alberto",
-        lastname: "Medina Rojas",
+        firstname: "María",
+        lastname: "González",
         docType: "DNI",
-        docNumber: "72849102",
-        phone: "998 204 667",
-        email: "carlos.medina@gmail.com",
-        birthdate: "1996-05-18",
-        emergencyContact: "987 112 334"
+        docNumber: "45879312",
+        phone: "987 654 321",
+        email: "maria.gonzalez@demo.pe",
+        birthdate: "1991-03-14",
+        emergencyContact: "999 112 334",
+        distrito: "Santiago de Surco"
     };
 
     var DEFAULT_ADDRESSES = [
         {
             id: "addr_1",
-            alias: "Mi Departamento (Miraflores)",
-            district: "Miraflores",
-            line: "Av. Benavides 1240, Dpto 402",
-            reference: "Frente al parque Reducto",
+            alias: "Casa",
+            district: "Santiago de Surco",
+            line: "Av. Primavera 1250, dpto. 302",
+            reference: "Frente al parque Domodossola",
             isDefault: true
         },
         {
             id: "addr_2",
-            alias: "Oficina San Isidro",
+            alias: "Trabajo",
             district: "San Isidro",
-            line: "Calle Las Begonias 441, Piso 6",
+            line: "Calle Las Begonias 441, piso 6",
             reference: "Cerca a la estación Canaval y Moreyra",
             isDefault: false
         }
@@ -38,8 +40,12 @@
     // Cargar del localStorage
     function getStoredProfile() {
         var raw = localStorage.getItem('ctt_profile');
-        if (!raw) return DEFAULT_PROFILE;
-        try { return JSON.parse(raw); } catch(e) { return DEFAULT_PROFILE; }
+        var stored = {};
+        try { stored = raw ? JSON.parse(raw) : {}; } catch(e) {}
+        // El login guarda solo lo básico: se completa con la persona demo sin pisar lo guardado.
+        var p = Object.assign({}, DEFAULT_PROFILE, stored);
+        if (stored.telefono && !stored.phone) p.phone = stored.telefono;
+        return p;
     }
 
     function saveStoredProfile(data) {
@@ -110,6 +116,8 @@
         if (displayFullName) displayFullName.textContent = fullName || "Usuario";
         if (displayPhone) displayPhone.textContent = profile.phone;
         if (displayEmail) displayEmail.textContent = profile.email;
+        var displayDistrict = document.getElementById('display-district');
+        if (displayDistrict) displayDistrict.textContent = (profile.distrito || 'Santiago de Surco') + ', Lima';
 
         var profileImg = document.getElementById('profile-img');
         if (profileImg && profile.picture) {
@@ -376,7 +384,69 @@
             .replace(/"/g, '&quot;');
     }
 
+
+    // ---- Mis servicios y pedidos (lee el mismo estado que el flujo) ----
+    var ESTADOS = {
+        Borrador:   { txt: 'Borrador', cta: 'Terminar solicitud', url: 'solicitud.html' },
+        Enviada:    { txt: 'Esperando cotización', cta: 'Ver chat', url: 'chat.html' },
+        Cotizada:   { txt: 'Cotización lista', cta: 'Ver cotización', url: 'chat.html' },
+        Confirmada: { txt: 'Confirmado', cta: 'Ver seguimiento', url: 'seguimiento.html' },
+        EnCamino:   { txt: 'Técnico en camino', cta: 'Ver seguimiento', url: 'seguimiento.html' },
+        EnServicio: { txt: 'Técnico trabajando', cta: 'Ver seguimiento', url: 'seguimiento.html' },
+        Finalizada: { txt: 'Terminado · falta calificar', cta: 'Calificar', url: 'finalizado.html' },
+        Calificada: { txt: 'Finalizado', cta: 'Volver a contratar', url: null },
+        Cancelada:  { txt: 'Cancelado', cta: 'Volver a solicitar', url: null }
+    };
+    var ACTIVOS = ['Enviada', 'Cotizada', 'Confirmada', 'EnCamino', 'EnServicio', 'Finalizada'];
+
+    function leerJSON(k, f) { try { var r = localStorage.getItem(k); return r ? JSON.parse(r) : f; } catch (e) { return f; } }
+
+    function renderActividad() {
+        var D = window.ChapaData;
+        var r = leerJSON('chapa_reserva_activa', null);
+        var pedidos = leerJSON('chapa_pedidos', []);
+        var boxS = document.getElementById('act-servicio');
+        var boxP = document.getElementById('act-pedidos');
+        var chip = document.getElementById('account-activity-chip');
+        var btn = document.getElementById('btn-active-request');
+
+        if (boxS) {
+            if (r && D && D.tecnico(r.tecnicoId)) {
+                var t = D.tecnico(r.tecnicoId), s = D.servicio(t.servicio), e = ESTADOS[r.estado] || ESTADOS.Borrador;
+                var url = e.url || ('solicitud.html?tecnico=' + t.id);
+                boxS.innerHTML = '<a class="act-card' + (ACTIVOS.indexOf(r.estado) > -1 ? ' is-active' : '') + '" href="' + url + '">' +
+                    '<img src="' + t.avatar + '" alt="" width="56" height="56">' +
+                    '<span class="act-body"><strong>' + escapeHtml(r.codigo + ' · ' + s.nombre) + '</strong>' +
+                    '<span>' + escapeHtml(t.nombre) + ' · S/ ' + Number(r.monto).toFixed(2) + '</span>' +
+                    '<span class="act-estado">' + escapeHtml(e.txt) + '</span></span>' +
+                    '<span class="act-cta">' + escapeHtml(e.cta) + ' →</span></a>';
+                if (ACTIVOS.indexOf(r.estado) > -1) {
+                    if (chip) chip.innerHTML = '<a href="' + url + '" class="active-order-chip"><span class="pulsing-dot"></span> ' + escapeHtml(r.codigo + ': ' + e.txt) + '</a>';
+                    if (btn) { btn.href = url; btn.textContent = e.cta; }
+                }
+            } else {
+                boxS.innerHTML = '<p class="act-empty">Aún no tienes servicios. <a href="servicios.html">Solicitar un técnico</a></p>';
+            }
+        }
+        if (boxP) {
+            boxP.innerHTML = pedidos.length ? pedidos.map(function (p) {
+                var n = p.items.reduce(function (a, it) { return a + (it.cantidad || 1); }, 0);
+                return '<a class="act-card" href="pedido.html?id=' + encodeURIComponent(p.id) + '">' +
+                    '<img src="' + escapeHtml(p.items[0].imagen) + '" alt="" width="56" height="56" class="is-product">' +
+                    '<span class="act-body"><strong>' + escapeHtml(p.id) + ' · ' + n + (n === 1 ? ' producto' : ' productos') + '</strong>' +
+                    '<span>S/ ' + Number(p.total).toFixed(2) + '</span><span class="act-estado">' + escapeHtml(p.estado) + ' · llega en 2–5 días hábiles</span></span>' +
+                    '<span class="act-cta">Ver pedido →</span></a>';
+            }).join('') : '<p class="act-empty">Aún no tienes pedidos. <a href="tienda.html">Ir a Tienda Chapa</a></p>';
+        }
+    }
+
     document.addEventListener('DOMContentLoaded', function() {
+        // Mi cuenta es privada: sin sesión, al login (y de vuelta aquí).
+        if (localStorage.getItem('ctt_is_authenticated') !== 'true') {
+            location.replace('login.html?returnUrl=cuenta.html&motivo=' + encodeURIComponent('Para ver tu cuenta'));
+            return;
+        }
+        renderActividad();
         setupTabs();
         renderProfile();
         setupProfileForm();
