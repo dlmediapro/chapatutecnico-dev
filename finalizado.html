@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#061829">
+    <title>Paso 5 · Servicio finalizado | Chapa Tu Técnico</title>
+    <meta name="description" content="Confirma el trabajo, califica al técnico y descarga tu comprobante.">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/webp" href="img/logo.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/views/solicitud.css">
+    <link rel="stylesheet" href="css/views/flujo.css">
+</head>
+
+<body class="theme-dark consulta-page flow-page" data-page="finalizado">
+
+    <header class="consulta-header" role="banner">
+        <div class="consulta-header-container">
+            <a href="index.html" class="consulta-brand" aria-label="Chapa Tu Técnico: ir al inicio">
+                <img src="img/logo.webp" alt="" class="consulta-brand-logo" width="46" height="40">
+                <div class="consulta-brand-text"><span class="brand-top">CHAPA TU</span><span class="brand-bottom">TÉCNICO</span></div>
+            </a>
+            <div class="consulta-session-pill" role="group" aria-label="Sesión actual">
+                <div class="session-avatar-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
+                <div class="session-user-details">
+                    <strong class="session-user-name" data-session-name>María González</strong>
+                    <span class="session-user-meta" data-session-meta>Santiago de Surco · Cliente verificado</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="flow-main">
+        <div class="flow-container">
+            <nav data-stepper="5"></nav>
+
+            <!-- 1) ¿Quedó bien? -->
+            <section class="flow-card" id="fin-confirmar" aria-labelledby="fin-titulo">
+                <div class="flow-hero-ok">
+                    <div class="flow-hero-ok-icon" aria-hidden="true">🔧</div>
+                    <h1 class="flow-title" id="fin-titulo">¿Quedó bien el trabajo?</h1>
+                    <p class="flow-muted" id="fin-sub">Roberto marcó el servicio CTT-804 como terminado.</p>
+                </div>
+                <div class="flow-actions">
+                    <button type="button" class="flow-btn flow-btn-primary flow-btn-block" id="fin-ok">Sí, todo bien · liberar el pago</button>
+                    <a class="flow-btn flow-btn-secondary flow-btn-block" id="fin-problema" href="soporte.html">Reportar un problema (garantía 30 días)</a>
+                </div>
+                <p class="flow-small" style="text-align:center;margin-top:10px" id="fin-nota">Si algo falla, el técnico vuelve sin costo dentro de los 30 días.</p>
+            </section>
+
+            <!-- 2) Calificación (aparece después de confirmar) -->
+            <section class="flow-card" id="fin-calificar" aria-labelledby="fin-cal-titulo" hidden>
+                <div class="flow-hero-ok">
+                    <div class="flow-hero-ok-icon" aria-hidden="true">✓</div>
+                    <h1 class="flow-title" id="fin-cal-titulo" tabindex="-1">¡Listo! Pago liberado</h1>
+                    <p class="flow-muted" id="fin-cal-sub">Ayuda a otros clientes: ¿cómo te fue con Roberto?</p>
+                </div>
+                <form id="fin-form" class="flow-stack" novalidate>
+                    <fieldset class="rating" id="fin-estrellas" aria-describedby="fin-estrellas-err">
+                        <legend class="sr-only">Calificación de 1 a 5 estrellas</legend>
+                        <input type="radio" name="estrellas" id="e5" value="5"><label for="e5" title="5 estrellas">★<span class="sr-only">5 estrellas, excelente</span></label>
+                        <input type="radio" name="estrellas" id="e4" value="4"><label for="e4" title="4 estrellas">★<span class="sr-only">4 estrellas</span></label>
+                        <input type="radio" name="estrellas" id="e3" value="3"><label for="e3" title="3 estrellas">★<span class="sr-only">3 estrellas</span></label>
+                        <input type="radio" name="estrellas" id="e2" value="2"><label for="e2" title="2 estrellas">★<span class="sr-only">2 estrellas</span></label>
+                        <input type="radio" name="estrellas" id="e1" value="1"><label for="e1" title="1 estrella">★<span class="sr-only">1 estrella, muy malo</span></label>
+                    </fieldset>
+                    <p class="flow-error" id="fin-estrellas-err" role="alert"></p>
+                    <div class="flow-field">
+                        <label for="fin-comentario">Comentario <span class="flow-small">(opcional)</span></label>
+                        <textarea id="fin-comentario" class="flow-input flow-textarea" maxlength="280" placeholder="¿Fue puntual? ¿Explicó el trabajo? ¿Dejó todo limpio?"></textarea>
+                    </div>
+                    <button type="submit" class="flow-btn flow-btn-primary flow-btn-block" id="fin-enviar">Enviar calificación</button>
+                </form>
+            </section>
+
+            <!-- 3) Gracias -->
+            <section class="flow-card" id="fin-gracias" aria-labelledby="fin-gracias-titulo" hidden>
+                <div class="flow-hero-ok">
+                    <div class="flow-hero-ok-icon" aria-hidden="true">🎉</div>
+                    <h1 class="flow-title" id="fin-gracias-titulo" tabindex="-1">¡Gracias por tu reseña!</h1>
+                    <p class="flow-muted">Tu opinión ayuda a otras familias a elegir con confianza.</p>
+                </div>
+                <div class="flow-actions">
+                    <a class="flow-btn flow-btn-primary flow-btn-block" href="cuenta.html">Ir a Mis servicios</a>
+                    <a class="flow-btn flow-btn-secondary flow-btn-block" id="fin-recontratar" href="solicitud.html">Volver a contratar a Roberto</a>
+                </div>
+            </section>
+
+            <!-- Comprobante -->
+            <section class="flow-card" aria-labelledby="fin-comp-titulo">
+                <h2 class="flow-section-title" id="fin-comp-titulo">🧾 Comprobante</h2>
+                <dl class="flow-summary">
+                    <div class="flow-summary-row"><dt>Código</dt><dd id="fin-codigo">CTT-804</dd></div>
+                    <div class="flow-summary-row"><dt>Servicio</dt><dd id="fin-servicio">Electricidad</dd></div>
+                    <div class="flow-summary-row"><dt>Técnico</dt><dd id="fin-tecnico">Roberto Rojas</dd></div>
+                    <div class="flow-summary-row"><dt>Fecha</dt><dd id="fin-fecha">—</dd></div>
+                    <div class="flow-summary-row"><dt>Método</dt><dd id="fin-metodo">Yape</dd></div>
+                </dl>
+                <div class="flow-total"><span class="flow-total-label">Total</span><span class="flow-total-amount" id="fin-total">S/ 85.00</span></div>
+                <button type="button" class="flow-link" id="fin-imprimir" style="background:none;border:0;padding:0">Descargar o imprimir comprobante</button>
+            </section>
+        </div>
+    </main>
+
+    <script src="js/data/demo.js" defer></script>
+    <script src="js/flujo.js" defer></script>
+    <script src="js/finalizado.js" defer></script>
+</body>
+
+</html>

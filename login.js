@@ -14,6 +14,30 @@
     const btnTogglePwd = $('btn-toggle-password'), btnSubmit = $('btn-submit-login'), toast = $('auth-toast');
     const modalOtp = $('modal-otp'), modalForgot = $('modal-forgot');
 
+    // --- Retorno tras el login (UC-04): solo rutas internas del sitio ---
+    const params = new URLSearchParams(location.search);
+    const returnUrl = (() => {
+        const v = params.get('returnUrl');
+        return v && /^[a-z0-9-]+\.html(\?[^#]*)?$/i.test(v) ? v : null;
+    })();
+    const destino = (role) => returnUrl && role === 'cliente' ? returnUrl : (role === 'cliente' ? 'cuenta.html' : 'panel-tecnico.html');
+
+    // Personas de la demo: una sola por rol en toda la web.
+    const PERSONAS = {
+        cliente: { firstname: 'María', lastname: 'González', nombre: 'María González', name: 'María González', email: 'maria.gonzalez@demo.pe', telefono: '987 654 321', distrito: 'Santiago de Surco', direccion: 'Av. Primavera 1250, dpto. 302', role: 'cliente' },
+        tecnico: { firstname: 'Roberto', lastname: 'Rojas', nombre: 'Roberto Rojas', name: 'Roberto Rojas', email: 'roberto.rojas@demo.pe', telefono: '998 204 667', distrito: 'Santiago de Surco', role: 'tecnico', tecnicoId: 'roberto-rojas' }
+    };
+
+    // Explica POR QUÉ se pide el login y promete conservar lo escrito.
+    const motivo = params.get('motivo');
+    if (motivo) {
+        const aviso = document.createElement('p');
+        aviso.className = 'auth-return-note';
+        aviso.setAttribute('role', 'status');
+        aviso.textContent = motivo.slice(0, 90) + (returnUrl ? '. No perderás lo que escribiste.' : '.');
+        document.querySelector('.auth-form-header')?.appendChild(aviso);
+    }
+
     function showToast(msg, type = 'info') {
         if (!toast) return;
         if (toastTimeout) clearTimeout(toastTimeout);
@@ -89,15 +113,8 @@
         setTimeout(() => {
             btnSubmit.disabled = false;
             btnSubmit.innerHTML = orig;
-            const rawId = (inId?.value || '').trim();
-            const cleanName = rawId ? (rawId.includes('@') ? rawId.split('@')[0] : rawId).replace(/[._-]/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) : (currentRole === 'tecnico' ? 'Rodrigo Rojas' : 'Diego León');
-            const profile = {
-                firstname: cleanName.split(' ')[0] || cleanName,
-                lastname: cleanName.split(' ').slice(1).join(' ') || '',
-                nombre: cleanName,
-                name: cleanName,
-                role: currentRole
-            };
+            // Demo: cualquier credencial válida entra con la persona del rol elegido.
+            const profile = Object.assign({}, PERSONAS[currentRole]);
             if (currentRole === 'tecnico') {
                 localStorage.setItem('ctt_tech_profile', JSON.stringify(profile));
             }
@@ -105,10 +122,13 @@
             localStorage.setItem('ctt_is_authenticated', 'true');
             window.dispatchEvent(new Event('chapa-auth-updated'));
 
-            showToast('¡Sesión iniciada con éxito! Redirigiendo...', 'success');
-            setTimeout(() => { window.location.href = currentRole === 'cliente' ? 'cuenta.html' : 'perfil.html'; }, 900);
+            showToast(`Hola, ${profile.firstname}. ${returnUrl && currentRole === 'cliente' ? 'Te llevamos de vuelta…' : 'Entrando…'}`, 'success');
+            setTimeout(() => { window.location.href = destino(currentRole); }, 900);
         }, 1000);
     });
+
+    // Si se llega desde el panel del técnico, se preselecciona "Soy técnico".
+    if (params.get('rol') === 'tecnico') switchRole('tecnico');
 
     // 5. Manejo de Modales Accesibles
     function toggleModal(m, open) {
@@ -210,7 +230,7 @@
 
                         showToast(`¡Bienvenido(a), ${firstname}! Redirigiendo...`, 'success');
                         setTimeout(() => {
-                            window.location.href = currentRole === 'cliente' ? 'cuenta.html' : 'perfil.html';
+                            window.location.href = destino(currentRole);
                         }, 1000);
                     } catch (err) {
                         showToast('Error al conectar con tu perfil de Google.', 'error');

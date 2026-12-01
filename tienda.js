@@ -147,6 +147,13 @@
     }
   ];
 
+  // Fuente única de datos (js/data/demo.js): mismo nombre y precio en tienda, ficha, carrito y checkout.
+  if (window.ChapaData) {
+    CATALOGO_BASE = window.ChapaData.productos.map(function (p) {
+      return Object.assign({ stock: 'En stock', alt: p.nombre + ' ' + p.marca }, p);
+    });
+  }
+  CATALOGO_EXTRA = [];
   var productosActivos = CATALOGO_BASE.slice();
   var categoriaFiltro = 'todas';
   var terminoBusqueda = '';
@@ -249,16 +256,15 @@
 
     if (emptyContainer) emptyContainer.style.display = 'none';
     gridContainer.style.display = 'grid';
-    if (verMasContainer) verMasContainer.style.display = 'flex';
+    // Sin "VER MÁS": los extras usaban fotos de otros productos (engañoso). Se muestran los 9 reales.
+    if (verMasContainer) verMasContainer.style.display = 'none';
 
     var html = '';
     productos.forEach(function (prod, idx) {
       var isAboveFold = idx < 3;
       var fetchAttr = isAboveFold ? 'fetchpriority="high"' : 'loading="lazy"';
-      var targetUrl = (prod.id === 'prod-taladro-dewalt') ? 'producto.html' : '404.html';
-      var targetAria = (prod.id === 'prod-taladro-dewalt') 
-        ? 'Ver detalle del ' + prod.nombre 
-        : 'Ver ficha técnica de ' + prod.nombre + ' (En preparación)';
+      var targetUrl = 'producto.html?id=' + prod.id;
+      var targetAria = 'Ver detalle de ' + prod.nombre;
 
       html += '<article class="tienda-producto-card" data-id="' + prod.id + '" data-cat="' + prod.categoria + '">';
       
@@ -283,7 +289,7 @@
       // Estado de Stock en Verde (Figma 1:1)
       html += '    <div class="tienda-card-stock-row">';
       html += '      <span class="tienda-stock-dot" aria-hidden="true"></span>';
-      html += '      <span class="tienda-stock-text">' + prod.stock + '</span>';
+      html += '      <span class="tienda-stock-text">' + prod.stock + ' · 🚚 2–5 días</span>';
       html += '    </div>';
 
       // Botón Píldora Blanco Añadir al Carrito (Figma 1:1)

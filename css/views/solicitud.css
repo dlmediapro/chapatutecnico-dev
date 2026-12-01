@@ -160,3 +160,10 @@
 @media (prefers-reduced-motion: reduce) {
   .chip-item, .upload-dropzone, .btn-iniciar-chat-verde, .btn-volver-especialistas { transition: none !important; transform: none !important; }
 }
+
+/* Fase 1: la zona de carga ahora es un <button> (accesible por teclado sin JS extra) */
+.upload-dropzone { width: 100%; text-align: left; font: inherit; color: inherit; }
+.upload-dropzone[disabled] { opacity: .5; cursor: not-allowed; }
+.dropzone-text-box { display: grid; gap: 2px; }
+.dropzone-sub { display: block; }
+.consulta-technician-card .technician-avatar-wrap { width: 56px; height: 56px; border-radius: 50%; overflow: hidden; flex-shrink: 0; }

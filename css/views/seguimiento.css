@@ -1216,4 +1216,8 @@
     transform: none !important;
   }
 }
-
+
+/* Fase 1: OpenStreetMap con estética oscura (sin clave; atribución visible) */
+.tracking-map-canvas .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.92) saturate(0.55); }
+.tracking-map-canvas .leaflet-control-attribution { background: rgba(6, 24, 41, 0.85); color: #cbd5e1; font-size: 11px; }
+.tracking-map-canvas .leaflet-control-attribution a { color: #93c5fd; }

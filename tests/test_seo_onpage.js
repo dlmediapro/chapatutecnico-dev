@@ -57,7 +57,9 @@ function hasHeadingWithText(html, tag, expectedText) {
 }
 
 function hasLink(html, targetHref) {
-  const regex = new RegExp(`<a[^>]+href=["']${targetHref}["']`, 'i');
+  // Acepta parámetros (?tipo=…): las plantillas usan la misma página para varias especialidades.
+  const escaped = targetHref.replace(/\./g, '\\.');
+  const regex = new RegExp('<a[^>]+href=["\']' + escaped + '(\\?[^"\']*)?["\']', 'i');
   return regex.test(html);
 }
 
@@ -88,24 +90,24 @@ try {
   );
 
   assert(
-    indexH1s.length === 1 && indexH1s[0].toLowerCase().includes('servicio técnico de confianza para tu hogar'),
-    'index.html: Encabezado <h1> único con texto exacto',
+    indexH1s.length === 1 && indexH1s[0].toLowerCase().includes('a domicilio en lima'),
+    'index.html: Un solo <h1> con la intención de búsqueda ("a domicilio en Lima")',
     `H1s encontrados (${indexH1s.length}): ${JSON.stringify(indexH1s)}`
   );
 
   assert(
-    hasHeadingWithText(indexHtml, 'h2', 'Técnicos a Domicilio en Lima'),
-    'index.html: Subencabezado <h2> "Técnicos a Domicilio en Lima"'
+    hasHeadingWithText(indexHtml, 'h2', 'Cómo funciona') && hasHeadingWithText(indexHtml, 'h2', 'Lo que dicen nuestros clientes'),
+    'index.html: <h2> "Cómo funciona" y "Lo que dicen nuestros clientes" (Fase 2)'
   );
 
   assert(
-    hasHeadingWithText(indexHtml, 'h3', 'Asistencia Técnica para el Hogar'),
-    'index.html: Subencabezado <h3> "Asistencia Técnica para el Hogar"'
+    indexHtml.includes('data-emergencia') && indexHtml.includes('class="hero-cta-primary"'),
+    'index.html: Banner con CTA principal y acceso a Emergencia 24/7'
   );
 
   assert(
-    hasLink(indexHtml, 'servicios.html') && hasLink(indexHtml, 'solicitud.html'),
-    'index.html: Interlinking hacia servicios.html y solicitud.html'
+    hasLink(indexHtml, 'servicios.html') && hasLink(indexHtml, 'servicio.html'),
+    'index.html: Interlinking hacia servicios.html y las páginas de cada servicio (servicio.html)'
   );
 
   // --------------------------------------------------------------------------
@@ -146,92 +148,65 @@ try {
   );
 
   assert(
-    hasLink(serviciosHtml, 'electricidad.html') && hasLink(serviciosHtml, 'perfil.html'),
-    'servicios.html: Interlinking hacia electricidad.html y perfil.html'
+    hasLink(serviciosHtml, 'servicio.html') && hasLink(serviciosHtml, 'tecnicos.html') && !serviciosHtml.includes('href="404.html"'),
+    'servicios.html: Interlinking hacia servicio.html y tecnicos.html, sin enlaces al 404'
   );
 
   // --------------------------------------------------------------------------
-  // 3. electricidad.html
+  // 3. servicio.html (plantilla única para las 12 especialidades)
   // --------------------------------------------------------------------------
-  console.log('\n📄 Comprobando electricidad.html...');
-  const elecHtml = loadHtml('electricidad.html');
-  const elecTitle = getTitle(elecHtml);
-  const elecDesc = getMetaDescription(elecHtml);
-  const elecH1s = getH1s(elecHtml);
+  console.log('\n📄 Comprobando servicio.html...');
+  const srvHtml = loadHtml('servicio.html');
+  const srvH1s = getH1s(srvHtml);
 
   assert(
-    elecTitle === 'Electricista en Lima a Domicilio | Precio de Instalaciones de Luz',
-    'electricidad.html: Title tag exacto',
-    `Esperado: "Electricista en Lima a Domicilio | Precio de Instalaciones de Luz", Obtenido: "${elecTitle}"`
+    getTitle(srvHtml).includes('a domicilio en Lima'),
+    'servicio.html: Title con intención de búsqueda local ("a domicilio en Lima")'
   );
-
   assert(
-    elecDesc === '¿Necesitas un electricista en Lima? Realizamos reparación de fallas eléctricas y te brindamos el mejor precio de instalaciones de luz. ¡Atención a domicilio!',
-    'electricidad.html: Meta description exacta',
-    `Esperado: "¿Necesitas un electricista...", Obtenido: "${elecDesc}"`
+    getMetaDescription(srvHtml).length >= 70,
+    'servicio.html: Meta description presente'
   );
-
   assert(
-    elecH1s.length === 1 && elecH1s[0].includes('Electricista a Domicilio: Instalaciones y Reparaciones'),
-    'electricidad.html: Encabezado <h1> único con texto exacto',
-    `H1s encontrados (${elecH1s.length}): ${JSON.stringify(elecH1s)}`
+    srvH1s.length === 1,
+    'servicio.html: Un solo <h1>',
+    `H1s encontrados (${srvH1s.length})`
   );
-
   assert(
-    hasHeadingWithText(elecHtml, 'h2', 'Precio de Instalaciones de Luz'),
-    'electricidad.html: Subencabezado <h2> "Precio de Instalaciones de Luz"'
+    hasHeadingWithText(srvHtml, 'h2', '¿Qué incluye?') && hasHeadingWithText(srvHtml, 'h2', 'Preguntas frecuentes'),
+    'servicio.html: <h2> "¿Qué incluye?" y "Preguntas frecuentes"'
   );
-
   assert(
-    hasHeadingWithText(elecHtml, 'h3', 'Reparación de Fallas Eléctricas'),
-    'electricidad.html: Subencabezado <h3> "Reparación de Fallas Eléctricas"'
+    hasLink(srvHtml, 'tecnicos.html'),
+    'servicio.html: CTA hacia la lista de técnicos'
   );
-
   assert(
-    hasLink(elecHtml, 'solicitud.html'),
-    'electricidad.html: Interlinking CTA hacia solicitud.html'
+    loadHtml('electricidad.html').includes('servicio.html?tipo=electricidad'),
+    'electricidad.html: redirige a la plantilla (los enlaces antiguos no se rompen)'
   );
 
   // --------------------------------------------------------------------------
-  // 4. solicitud.html
+  // 4. solicitud.html (Paso 1 del flujo: no se indexa)
   // --------------------------------------------------------------------------
   console.log('\n📄 Comprobando solicitud.html...');
   const solHtml = loadHtml('solicitud.html');
-  const solTitle = getTitle(solHtml);
-  const solDesc = getMetaDescription(solHtml);
   const solH1s = getH1s(solHtml);
 
   assert(
-    solTitle === 'Cotizar Servicio Técnico Hogar | Electricista 24 Horas Lima',
-    'solicitud.html: Title tag exacto',
-    `Esperado: "Cotizar Servicio Técnico Hogar | Electricista 24 Horas Lima", Obtenido: "${solTitle}"`
+    solHtml.includes('<meta name="robots" content="noindex'),
+    'solicitud.html: noindex (es un paso privado del flujo)'
   );
-
   assert(
-    solDesc === 'Ingresa y aprende cómo cotizar servicio técnico hogar fácilmente. Contamos con disponibilidad de electricista 24 horas en Lima para urgencias.',
-    'solicitud.html: Meta description exacta',
-    `Esperado: "Ingresa y aprende cómo...", Obtenido: "${solDesc}"`
+    solH1s.length === 1,
+    'solicitud.html: Un solo <h1>'
   );
-
   assert(
-    solH1s.length === 1 && solH1s[0].includes('Cotizar Servicio Técnico de Hogar'),
-    'solicitud.html: Encabezado <h1> único con texto exacto',
-    `H1s encontrados (${solH1s.length}): ${JSON.stringify(solH1s)}`
+    solHtml.includes('data-stepper="1"'),
+    'solicitud.html: Indicador de 5 pasos en el Paso 1'
   );
-
   assert(
-    hasHeadingWithText(solHtml, 'h2', 'Formulario de Atención Rápida'),
-    'solicitud.html: Subencabezado <h2> "Formulario de Atención Rápida"'
-  );
-
-  assert(
-    hasHeadingWithText(solHtml, 'h3', '¿Buscas un Electricista 24 Horas en Lima?'),
-    'solicitud.html: Subencabezado <h3> "¿Buscas un Electricista 24 Horas en Lima?"'
-  );
-
-  assert(
-    hasLink(solHtml, 'index.html') && hasLink(solHtml, 'servicios.html'),
-    'solicitud.html: Interlinking de retorno seguro hacia index.html y servicios.html'
+    hasLink(solHtml, 'index.html') && hasLink(solHtml, 'tecnicos.html'),
+    'solicitud.html: Salidas hacia inicio y hacia otros técnicos'
   );
 
 } catch (err) {

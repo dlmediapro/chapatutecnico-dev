@@ -15,8 +15,8 @@
     <!-- ===================================================================
          2. SEO & METADATOS EDITABLES
          =================================================================== -->
-    <title>Mi Carrito de Servicios y Tienda | Chapa Tu Técnico</title>
-    <meta name="title" content="Mi Carrito de Servicios y Tienda | Chapa Tu Técnico">
+    <title>Mi carrito | Tienda Chapa — Chapa Tu Técnico</title>
+    <meta name="title" content="Mi carrito | Tienda Chapa — Chapa Tu Técnico">
     <meta name="description"
         content="Revisa y confirma tus servicios técnicos contratados y herramientas seleccionadas en Chapa Tu Técnico. Cobertura 24/7 en Lima Metropolitana con garantía y checkout seguro.">
     <meta name="robots" content="noindex, follow">
@@ -53,8 +53,6 @@
             <nav class="carrito-breadcrumb-nav" aria-label="Ruta de navegación">
                 <a href="index.html">Inicio</a>
                 <span class="crumb-separator" aria-hidden="true">›</span>
-                <a href="servicios.html">Servicios</a>
-                <span class="crumb-separator" aria-hidden="true">›</span>
                 <a href="tienda.html">Tienda Chapa</a>
                 <span class="crumb-separator" aria-hidden="true">›</span>
                 <span class="crumb-current" aria-current="page">Mi Carrito</span>
@@ -63,10 +61,10 @@
             <!-- Título de la Vista -->
             <header class="carrito-view-header">
                 <h1 class="carrito-title-h1">
-                    MI CARRITO DE SERVICIOS
-                    <span class="carrito-header-count" id="carrito-header-count" aria-live="polite">(3 ítems)</span>
+                    MI CARRITO
+                    <span class="carrito-header-count" id="carrito-header-count" aria-live="polite"></span>
                 </h1>
-                <p class="carrito-view-subtitle">Verifica los servicios reservados y herramientas antes de continuar al checkout seguro.</p>
+                <p class="carrito-view-subtitle">Productos de Tienda Chapa. Los servicios técnicos no pasan por el carrito: se pagan al aceptar la cotización del técnico.</p>
             </header>
 
             <!-- Grilla Principal de 12 Columnas (8 cols ítems + 4 cols sticky summary) -->
@@ -76,7 +74,7 @@
                 <div class="carrito-col-items">
 
                     <!-- Lista Dinámica de Ítems -->
-                    <div id="carrito-items-list" class="carrito-items-stack" role="region" aria-label="Artículos y servicios en el carrito">
+                    <div id="carrito-items-list" class="carrito-items-stack" role="region" aria-label="Productos en el carrito">
                         <!-- Generado dinámicamente por carrito.js -->
                     </div>
 
@@ -87,16 +85,17 @@
                         </div>
                         <h2 class="empty-cart-title">Tu carrito está vacío</h2>
                         <p class="empty-cart-desc">
-                            Aún no tienes servicios agendados ni herramientas seleccionadas. Encuentra técnicos profesionales verificados en Lima o complementa tus proyectos con las mejores herramientas de Tienda Chapa.
+                            Aún no agregaste productos. Mira las herramientas de Tienda Chapa: llegan a todo Lima en 2 a 5 días hábiles.
                         </p>
                         <div class="empty-cart-actions">
-                            <a href="servicios.html" class="btn-empty-rescue btn-rescue-primary">
-                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
-                                <span>Explorar Servicios Técnicos</span>
-                            </a>
-                            <a href="tienda.html" class="btn-empty-rescue btn-rescue-secondary">
+                            
+                            <a href="tienda.html" class="btn-empty-rescue btn-rescue-primary">
                                 <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M19 6h-2c0-2.76-2.24-5-5-5S7 3.24 7 6H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-7-3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3zm7 17H5V8h14v12z"/></svg>
-                                <span>Ver Tienda de Herramientas</span>
+                                <span>Ir a Tienda Chapa</span>
+                            </a>
+                            <a href="servicios.html" class="btn-empty-rescue btn-rescue-secondary">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                                <span>¿Necesitas un técnico?</span>
                             </a>
                         </div>
                     </div>
@@ -107,7 +106,7 @@
                             <div class="cross-sell-title-wrap">
                                 <span class="cross-sell-kicker">Recomendados para ti</span>
                                 <h2 id="cross-sell-heading" class="cross-sell-title">
-                                    HERRAMIENTAS Y REPUESTOS SUGERIDOS PARA TU SERVICIO
+                                    TE PUEDE INTERESAR
                                 </h2>
                             </div>
                             <a href="tienda.html" class="link-cross-sell-all">
@@ -133,17 +132,13 @@
                             <!-- Desglose de Costos -->
                             <div class="summary-breakdown-list">
                                 <div class="summary-row">
-                                    <span class="summary-row-label">Mano de obra y servicios</span>
-                                    <strong class="summary-row-val" id="sum-subtotal-servicios">S/ 0.00</strong>
-                                </div>
-                                <div class="summary-row">
-                                    <span class="summary-row-label">Herramientas y repuestos</span>
+                                    <span class="summary-row-label">Subtotal (<span id="sum-items-count">0</span> productos)</span>
                                     <strong class="summary-row-val" id="sum-subtotal-productos">S/ 0.00</strong>
                                 </div>
                                 <div class="summary-row">
                                     <div class="summary-label-with-tip">
-                                        <span class="summary-row-label">Desplazamiento Lima</span>
-                                        <span class="badge-tag-free" title="Cero costo de visita técnica en distritos de cobertura estándar">PROMO</span>
+                                        <span class="summary-row-label">Envío a Lima</span>
+                                        <span class="badge-tag-free" id="sum-envio-tip" title="Envío gratis desde S/ 300">2–5 días</span>
                                     </div>
                                     <strong class="summary-row-val val-green" id="sum-envio-val">GRATIS</strong>
                                 </div>
@@ -180,12 +175,12 @@
 
                             <!-- CTA Primario Fitts's Law hacia compra.html -->
                             <div class="summary-cta-wrap">
-                                <a href="compra.html" class="btn-finalizar-compra" id="btn-finalizar-compra" aria-label="Finalizar compra y continuar al paso de confirmación y pago">
-                                    <span>FINALIZAR COMPRA</span>
+                                <a href="compra.html" class="btn-finalizar-compra" id="btn-finalizar-compra" aria-label="Ir a pagar: datos de envío y método de pago">
+                                    <span>IR A PAGAR</span>
                                     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                                 </a>
-                                <a href="servicios.html" class="link-seguir-comprando">
-                                    ‹ Seguir explorando servicios
+                                <a href="tienda.html" class="link-seguir-comprando">
+                                    ‹ Seguir comprando
                                 </a>
                             </div>
 
@@ -231,6 +226,7 @@
     <!-- Footer institucional compartido -->
     <script src="layout.js" data-part="footer" defer></script>
     <script src="main.js" defer></script>
+    <script src="js/data/demo.js" defer></script>
     <script src="carrito.js" defer></script>
 </body>
 

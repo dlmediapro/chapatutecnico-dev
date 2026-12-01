@@ -1,202 +1,137 @@
 /**
- * Chapa Tu Técnico — Lógica del Chat Directo y Propuesta #CTT-804
- * Vanilla JS modular, asíncrono y desacoplado (< 250 líneas)
+ * Paso 2 · Cotización (chat.html)
+ * El monto nace aquí (cotización formal) y se repite idéntico en los Pasos 3, 4 y 5.
  */
-(function() {
+(function () {
     'use strict';
 
-    var elements = {
-        stream: null,
-        form: null,
-        input: null,
-        btnCta: null,
-        suggestions: null,
-        urgencyBadge: null,
-        problemsTitle: null,
-        summaryText: null
-    };
+    function hora(d) {
+        return d.toLocaleTimeString('es-PE', { hour: 'numeric', minute: '2-digit' });
+    }
 
     function init() {
-        elements.stream = document.getElementById('chat-stream');
-        elements.form = document.getElementById('chat-send-form');
-        elements.input = document.getElementById('chat-input-text');
-        elements.btnCta = document.getElementById('btn-aceptar-contratar');
-        elements.suggestions = document.getElementById('chat-quick-suggestions');
-        elements.urgencyBadge = document.getElementById('chat-summary-urgency');
-        elements.problemsTitle = document.getElementById('chat-summary-problems');
-        elements.summaryText = document.getElementById('chat-summary-text');
+        var D = window.ChapaData, F = window.ChapaFlujo;
+        var stream = document.getElementById('chat-stream');
+        if (!D || !F || !stream) return;
 
-        hydrateFromStorage();
-        bindEvents();
-        scrollToBottom(false);
-    }
+        // Los pasos 2–5 son del cliente con sesión (UC-04).
+        if (!F.sesion()) { F.pedirLogin('Para ver tu cotización'); return; }
 
-    function hydrateFromStorage() {
-        try {
-            var raw = localStorage.getItem('chapa_consulta_actual');
-            if (!raw) return;
-            var data = JSON.parse(raw);
-            if (data && data.problema) {
-                if (elements.urgencyBadge && data.problema.urgencia === 'programar') {
-                    elements.urgencyBadge.textContent = '📅 AGENDADO: ' + (data.problema.fechaProgramada || 'Próxima fecha');
-                }
-                if (elements.problemsTitle && data.problema.chips && data.problema.chips.length > 0) {
-                    elements.problemsTitle.textContent = '⚡ ' + data.problema.chips.join(' • ');
-                }
-                if (elements.summaryText && data.problema.mensaje) {
-                    elements.summaryText.textContent = data.problema.mensaje;
-                }
-            }
-        } catch (_) {}
-    }
+        var r = F.reservaOCrear();
+        var t = D.tecnico(r.tecnicoId);
+        var s = D.servicio(t.servicio);
+        var corto = t.nombre.split(' ')[0];
+        var cliente = (F.sesion().firstname) || D.cliente.firstname;
+        var p = r.problema || { chips: [s.problemas[0]], mensaje: '', urgencia: 'hoy' };
 
-    function bindEvents() {
-        if (elements.form) {
-            elements.form.addEventListener('submit', function(e) {
-                e.preventDefault();
-                handleUserSend();
+        document.getElementById('chat-tec-avatar').src = t.avatar;
+        document.getElementById('chat-active-tech-name').textContent = t.nombre;
+        document.getElementById('chat-tec-sub').textContent = t.titulo + ' · En línea';
+        document.getElementById('chat-llamar').setAttribute('aria-label', 'Llamar a ' + t.nombre);
+        document.getElementById('chat-back').href = 'solicitud.html?tecnico=' + t.id;
+        document.title = 'Paso 2 · Cotización con ' + t.nombre + ' | Chapa Tu Técnico';
+
+        function burbuja(html, lado, extraClass) {
+            var row = document.createElement('div');
+            row.className = 'chat-bubble-row ' + (lado === 'out' ? 'msg-out' : 'msg-in');
+            row.innerHTML = '<div class="chat-bubble ' + (extraClass || (lado === 'out' ? 'chat-user-msg' : 'tech-reply')) + '">' + html + '</div>';
+            stream.appendChild(row);
+            stream.scrollTop = stream.scrollHeight;
+            return row;
+        }
+
+        // 1) Resumen de la solicitud (lo que escribió el cliente en el Paso 1)
+        var urg = p.urgencia === 'programar'
+            ? '📅 Programado: ' + (p.fecha || '') + ' · ' + (p.hora || '')
+            : '⚡ Urgente: hoy, lo antes posible';
+        burbuja(
+            '<div class="summary-card-header"><span class="summary-card-badge">' + F.esc(urg) + '</span></div>' +
+            '<h2 class="summary-title">' + s.icono + ' ' + F.esc((p.chips || []).join(' · ') || s.nombre) + '</h2>' +
+            (p.mensaje ? '<p class="summary-desc">' + F.esc(p.mensaje) + '</p>' : '') +
+            '<p class="summary-desc">📍 ' + F.esc(r.direccion || '') + '</p>',
+            'out', 'chat-summary-card');
+
+        function tarjetaCotizacion() {
+            var items = (r.itemsCotizacion || D.cotizacion(t.id).items).map(function (i) {
+                return '<li><span class="chk-icon" aria-hidden="true">✓</span> ' + F.esc(i) + '</li>';
+            }).join('');
+            var llegada = p.urgencia === 'programar' ? (p.fecha + ', ' + p.hora) : 'hoy, en 25 a 35 minutos';
+            var row = burbuja(
+                '<div class="cotizacion-card-head"><div class="cotizacion-badge"><span aria-hidden="true">🧾</span> <span>COTIZACIÓN ' + F.esc(r.codigo) + '</span></div><span class="cotizacion-tag-urgencia">Precio cerrado</span></div>' +
+                '<div class="arrival-indicator"><span aria-hidden="true">⏱️</span> <span class="arrival-text"><strong>Llegada:</strong> ' + F.esc(llegada) + '</span></div>' +
+                '<ul class="cotizacion-checklist" aria-label="Qué incluye">' + items + '</ul>' +
+                '<div class="cotizacion-precio-box"><span class="cotizacion-precio-label">Total (sin sorpresas)</span>' +
+                '<div class="cotizacion-precio-row"><span class="cotizacion-precio-simbolo">S/</span><span class="cotizacion-precio-valor">' + r.monto.toFixed(2) + '</span></div>' +
+                '<span class="cotizacion-precio-nota">Pagas en el siguiente paso, con pago protegido o en efectivo al terminar.</span></div>' +
+                '<div class="chat-cotizacion-actions flow-actions">' +
+                '<button type="button" class="flow-btn flow-btn-primary flow-btn-block" id="btn-aceptar">Aceptar cotización · ' + D.soles(r.monto) + '</button>' +
+                '<button type="button" class="flow-btn flow-btn-secondary flow-btn-block" id="btn-ajuste">Pedir un ajuste</button>' +
+                '<a href="tecnicos.html?servicio=' + s.id + '" class="flow-link" style="justify-content:center">Buscar otro técnico</a></div>',
+                'in', 'chat-cotizacion-card');
+            row.querySelector('#btn-aceptar').addEventListener('click', function (e) {
+                var b = e.currentTarget;
+                b.disabled = true;
+                b.textContent = 'Cotización aceptada ✓';
+                F.guardarReserva({ estado: 'Cotizada', aceptadaEn: new Date().toISOString() });
+                setTimeout(function () { location.href = 'reserva.html'; }, 400);
+            });
+            row.querySelector('#btn-ajuste').addEventListener('click', function () {
+                var input = document.getElementById('chat-input-text');
+                input.value = 'Hola ' + corto + ', ¿podrías ajustar la cotización? ';
+                input.focus();
             });
         }
 
-        if (elements.suggestions) {
-            elements.suggestions.addEventListener('click', function(e) {
-                var target = e.target.closest('.suggestion-chip');
-                if (target && target.dataset.msg) {
-                    sendUserMessage(target.dataset.msg);
-                }
-            });
+        function saludo() {
+            burbuja('<p>¡Hola ' + F.esc(cliente) + '! Revisé tu solicitud. ' +
+                (p.urgencia === 'programar' ? 'Puedo ir en la fecha que elegiste.' : 'Puedo ir hoy mismo.') +
+                ' Te envío la cotización 👇</p><span class="tech-msg-time">' + hora(new Date()) + '</span>', 'in');
         }
 
-        if (elements.btnCta) {
-            elements.btnCta.addEventListener('click', handleAcceptContract);
-        }
-    }
-
-    function handleUserSend() {
-        if (!elements.input) return;
-        var text = elements.input.value.trim();
-        if (!text) return;
-        elements.input.value = '';
-        sendUserMessage(text);
-    }
-
-    function sendUserMessage(text) {
-        if (!elements.stream) return;
-
-        var row = document.createElement('div');
-        row.className = 'chat-bubble-row msg-out';
-
-        var bubble = document.createElement('div');
-        bubble.className = 'chat-bubble chat-user-msg';
-
-        var p = document.createElement('p');
-        p.textContent = text;
-        bubble.appendChild(p);
-
-        var timeSpan = document.createElement('span');
-        timeSpan.className = 'user-msg-time';
-        timeSpan.innerHTML = formatTime(new Date()) + ' <span class="chat-check-read" aria-hidden="true">✓✓</span>';
-        bubble.appendChild(timeSpan);
-
-        row.appendChild(bubble);
-        elements.stream.appendChild(row);
-        scrollToBottom(true);
-
-        simulateTechReply(text);
-    }
-
-    function simulateTechReply(userText) {
-        if (!elements.stream) return;
-
-        var lower = userText.toLowerCase();
-        var replyText = '¡Perfecto, María! Ya tomé nota. Puedes pulsar "ACEPTAR Y CONTRATAR" en la propuesta superior para reservar y salgo de inmediato.';
-
-        if (lower.includes('material') || lower.includes('incluye')) {
-            replyText = 'El monto de S/ 85.00 cubre el diagnóstico y la intervención de tablero. Si requieres repuestos mayores de llave térmica, los instalamos a precio directo de distribuidor sin recargos.';
-        } else if (lower.includes('tiempo') || lower.includes('dura') || lower.includes('demora')) {
-            replyText = 'El trabajo toma aproximadamente entre 35 y 50 minutos para dejar el circuito seguro, balanceado y operativo.';
-        } else if (lower.includes('boleta') || lower.includes('factura') || lower.includes('garantía')) {
-            replyText = 'Por supuesto, emitimos boleta o factura electrónica y tu servicio cuenta con la garantía de 30 días de Chapa Tu Técnico.';
+        // 2) Respuesta del técnico: si recién se envió, se simula que escribe (estado visible, Nielsen #1)
+        if (r.estado === 'Enviada' || r.estado === 'Borrador') {
+            var escribiendo = burbuja('<p class="typing-dots" aria-label="' + F.esc(corto) + ' está escribiendo">' + F.esc(corto) + ' está escribiendo<span aria-hidden="true">…</span></p>', 'in');
+            setTimeout(function () {
+                escribiendo.remove();
+                saludo();
+                tarjetaCotizacion();
+                r = F.guardarReserva({ estado: 'Cotizada', cotizadaEn: new Date().toISOString() });
+            }, 1400);
+        } else {
+            saludo();
+            tarjetaCotizacion();
         }
 
-        setTimeout(function() {
-            var replyRow = document.createElement('div');
-            replyRow.className = 'chat-bubble-row msg-in';
-
-            var replyBubble = document.createElement('div');
-            replyBubble.className = 'chat-bubble tech-reply';
-
-            var rp = document.createElement('p');
-            rp.textContent = replyText;
-            replyBubble.appendChild(rp);
-
-            var rTime = document.createElement('span');
-            rTime.className = 'tech-msg-time';
-            rTime.textContent = formatTime(new Date());
-            replyBubble.appendChild(rTime);
-
-            replyRow.appendChild(replyBubble);
-            elements.stream.appendChild(replyRow);
-            scrollToBottom(true);
-        }, 600);
-    }
-
-    function handleAcceptContract() {
-        if (!elements.btnCta) return;
-
-        elements.btnCta.style.pointerEvents = 'none';
-        elements.btnCta.style.opacity = '0.9';
-        elements.btnCta.innerHTML = '<span aria-hidden="true">✓</span> ¡Servicio Contratado! Redirigiendo...';
-
-        var reserva = {
-            id: 'CTT-804',
-            tecnico: 'Roberto Rojas',
-            especialidad: 'Especialista en instalaciones eléctricas',
-            avatar: 'assets/img/tecnicos/roberto-rojas-avatar.webp',
-            servicio: 'Instalaciones Eléctricas - Cortocircuito',
-            monto: 85,
-            montoEstimado: 'S/ 85.00',
-            distrito: 'Surco, Lima',
-            urgencia: 'En camino (25 - 35 min)',
-            cliente: 'María González',
-            fecha: new Date().toISOString()
-        };
-
-        try {
-            localStorage.setItem('chapa_reserva_activa', JSON.stringify(reserva));
-        } catch (_) {}
-
-        setTimeout(function() {
-            window.location.href = 'seguimiento.html?servicio=electricidad&tecnico=roberto-rojas&codigo=CTT-804';
-        }, 350);
-    }
-
-    function scrollToBottom(smooth) {
-        if (!elements.stream) return;
-        try {
-            elements.stream.scrollTo({
-                top: elements.stream.scrollHeight,
-                behavior: smooth ? 'smooth' : 'auto'
-            });
-        } catch (_) {
-            elements.stream.scrollTop = elements.stream.scrollHeight;
+        // 3) Conversación simulada
+        var respuestas = [
+            [/material|incluye/, 'El monto de ' + D.soles(r.monto) + ' incluye la mano de obra y los materiales básicos. Si hiciera falta un repuesto mayor, te lo cotizo antes de comprarlo.'],
+            [/tiempo|dura|demora/, 'El trabajo toma entre 35 y 50 minutos.'],
+            [/boleta|factura|garant/, 'Sí, recibes boleta o factura electrónica y 30 días de garantía de Chapa Tu Técnico.'],
+            [/ajust|precio|descuento|rebaja/, 'Entiendo. Revisa lo que incluye la cotización: es el precio justo para dejarlo seguro. Si prefieres, puedes elegir a otro técnico sin problema.']
+        ];
+        function enviar(texto) {
+            burbuja('<p>' + F.esc(texto) + '</p><span class="user-msg-time">' + hora(new Date()) + ' ✓✓</span>', 'out');
+            var low = texto.toLowerCase();
+            var resp = 'Perfecto, ' + cliente + '. Cuando quieras, pulsa "Aceptar cotización" y paso a confirmar la visita.';
+            respuestas.some(function (x) { if (x[0].test(low)) { resp = x[1]; return true; } return false; });
+            setTimeout(function () {
+                burbuja('<p>' + F.esc(resp) + '</p><span class="tech-msg-time">' + hora(new Date()) + '</span>', 'in');
+            }, 700);
         }
+        document.getElementById('chat-send-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            var input = document.getElementById('chat-input-text');
+            var v = input.value.trim();
+            if (!v) return;
+            input.value = '';
+            enviar(v);
+        });
+        document.getElementById('chat-quick-suggestions').addEventListener('click', function (e) {
+            var b = e.target.closest('.suggestion-chip');
+            if (b) enviar(b.dataset.msg);
+        });
     }
 
-    function formatTime(d) {
-        var h = d.getHours();
-        var m = d.getMinutes();
-        var ampm = h >= 12 ? 'PM' : 'AM';
-        h = h % 12;
-        h = h ? h : 12;
-        var mStr = m < 10 ? '0' + m : m;
-        return h + ':' + mStr + ' ' + ampm;
-    }
-
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-    } else {
-        init();
-    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
 })();
-

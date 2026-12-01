@@ -1,0 +1,23 @@
+/* ==========================================================================
+   Checkout de Tienda Chapa (compra.html) y Pedido confirmado (pedido.html)
+   Usa los componentes de flujo.css.
+   ========================================================================== */
+.ck-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; color: var(--muted, #c9d4de); margin-bottom: 8px; }
+.ck-crumbs a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 3px; }
+.ck-crumbs [aria-current] { color: #fff; font-weight: 700; }
+.ck-layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; align-items: start; }
+.ck-aside { position: sticky; top: 16px; }
+.ck-num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #fff; color: #061829; font-size: 14px; font-weight: 800; margin-right: 6px; vertical-align: 2px; }
+.ck-sesion { padding: 14px 18px; font-size: 14.5px; }
+.ck-items { display: grid; gap: 10px; }
+.ck-item { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; }
+.ck-item img { width: 56px; height: 56px; object-fit: contain; border-radius: 10px; background: #fff; padding: 4px; }
+.ck-item > span { display: grid; gap: 2px; font-size: 14px; }
+.ck-item-precio { font-weight: 800; white-space: nowrap; }
+.ck-entrega { display: grid; justify-items: center; gap: 2px; text-align: center; padding: 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.05); margin-top: 6px; }
+.ck-entrega strong { font-family: var(--font-title, 'Oswald', sans-serif); font-size: 1.4rem; font-weight: 600; text-transform: capitalize; }
+select.flow-input { appearance: auto; }
+@media (max-width: 900px) {
+  .ck-layout { grid-template-columns: 1fr; }
+  .ck-aside { position: static; }
+}

@@ -263,8 +263,80 @@
     });
   }
 
+  // 0. Ficha alimentada por datos: producto.html?id=<id> (los 9 productos tienen ficha; ninguno va al 404)
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function hidratarProducto() {
+    var D = window.ChapaData;
+    if (!D) return;
+    var p = D.producto(new URLSearchParams(location.search).get('id')) || D.producto('prod-taladro-dewalt');
+    var galeria = p.id === 'prod-taladro-dewalt'
+      ? ['assets/img/productos/taladro_thumb_1.webp', 'assets/img/productos/taladro_thumb_2.webp', 'assets/img/productos/taladro_thumb_3.webp', 'assets/img/productos/taladro_thumb_4.webp']
+      : [p.imagen];
+
+    PRODUCTO_MAIN = { id: p.id, nombre: p.nombre, marca: p.marca, precio: p.precio, imagen: galeria[0] };
+
+    document.title = p.nombre + ' · ' + p.marca + ' | Tienda Chapa';
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute('content', p.nombre + ' ' + p.marca + ' a ' + D.soles(p.precio) + '. Envío a todo Lima en ' + D.envio.dias + '. Garantía de ' + p.garantia + '.');
+
+    document.querySelector('.producto-title').textContent = p.nombre;
+    document.querySelector('.producto-seller').innerHTML = esc(p.marca) + ' · Vendido por Chapa Tu Técnico, enviado por un <strong>proveedor aliado</strong>';
+    document.querySelector('.producto-price').textContent = D.soles(p.precio);
+    var envio = document.querySelector('.producto-envio-row');
+    envio.innerHTML = '<span class="badge-envio-pill">🚚 Llega en ' + D.envio.dias + '</span>' +
+      '<span class="producto-envio-nota">' + (p.precio >= D.envio.gratisDesde ? 'Envío gratis' : 'Envío S/ ' + D.envio.costo + ' · gratis desde S/ ' + D.envio.gratisDesde) + ' · Garantía ' + esc(p.garantia) + '</span>';
+    var btnAdd = document.getElementById('btn-add-main');
+    btnAdd.setAttribute('aria-label', 'Añadir ' + p.nombre + ' al carrito');
+
+    // Galería: miniaturas solo si hay más de una foto
+    var thumbsCol = document.querySelector('.producto-thumbs-col');
+    var mainImg = document.getElementById('producto-main-img');
+    mainImg.src = galeria[0];
+    mainImg.alt = p.nombre + ' ' + p.marca;
+    if (galeria.length < 2) {
+      thumbsCol.hidden = true;
+      document.querySelector('.producto-detail-grid').classList.add('sin-miniaturas');
+    }
+
+    // Descripción
+    document.querySelector('.producto-specs-content').innerHTML =
+      '<p class="specs-lead-product"><strong>Producto:</strong> ' + esc(p.nombre) + ' · ' + esc(p.marca) + '</p>' +
+      '<div class="specs-body-text"><p>' + esc(p.descripcion) + '</p>' +
+      '<p class="specs-warranty-highlight"><strong>Garantía de ' + esc(p.garantia) + '.</strong> Devoluciones hasta 7 días después de recibirlo.</p></div>';
+
+    // Puente con el negocio de servicios: "¿Te lo instalamos?"
+    if (p.instalacion) {
+      var s = D.servicio(p.instalacion);
+      var cross = document.createElement('div');
+      cross.className = 'producto-instalacion';
+      cross.innerHTML = '<p class="producto-instalacion-title">' + s.icono + ' ¿Necesitas que te lo instalen o lo usen por ti?</p>' +
+        '<p class="producto-instalacion-text">Un técnico verificado de ' + esc(s.nombre.toLowerCase()) + ' lo hace por ti, desde S/ ' + s.precioDesde + '.</p>' +
+        '<a class="producto-instalacion-btn" href="tecnicos.html?servicio=' + s.id + '">Ver técnicos de ' + esc(s.nombre.toLowerCase()) + '</a>';
+      document.querySelector('.producto-buy-box').appendChild(cross);
+    }
+
+    // Relacionados: otros productos del catálogo (con ficha real)
+    var otros = D.productos.filter(function (x) { return x.id !== p.id; })
+      .sort(function (a, b) { return (b.categoria === p.categoria) - (a.categoria === p.categoria); })
+      .slice(0, 6);
+    document.getElementById('relacionados-track').innerHTML = otros.map(function (x) {
+      var url = 'producto.html?id=' + x.id;
+      return '<article class="relacionado-card" data-id="' + x.id + '">' +
+        '<a href="' + url + '" class="relacionado-card-visual" aria-label="Ver ' + esc(x.nombre) + '"><div class="relacionado-img-box"><img src="' + x.imagen + '" alt="" width="289" height="289" loading="lazy"></div></a>' +
+        '<div class="relacionado-card-info"><h3 class="relacionado-card-title"><a href="' + url + '" class="relacionado-title-link">' + esc(x.nombre) + ' · ' + esc(x.marca) + '</a></h3>' +
+        '<div class="relacionado-price-row"><span class="relacionado-price-badge">' + D.soles(x.precio) + '</span></div>' +
+        '<button type="button" class="btn-relacionado-add" data-id="' + x.id + '" data-nombre="' + esc(x.nombre) + '" data-precio="' + x.precio + '" data-img="' + x.imagen + '" aria-label="Añadir ' + esc(x.nombre) + ' al carrito"><span>Añadir al carrito</span></button></div></article>';
+    }).join('');
+  }
+
   // Inicialización al cargar el DOM
   document.addEventListener('DOMContentLoaded', function () {
+    hidratarProducto();
     initGaleria();
     initStepper();
     initAddPrincipal();

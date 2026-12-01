@@ -1215,4 +1215,25 @@
 .toggle-label input:checked + .toggle-slider::after { transform: translateX(18px); }
 .toggle-text strong { display: block; font-size: 0.9rem; color: var(--white); }
 .toggle-text small { display: block; font-size: 0.8rem; color: var(--muted); }
-
+
+/* ==========================================================================
+   Mi cuenta · Mis servicios y pedidos (Fase 1)
+   ========================================================================== */
+.act-subtitle { font-family: var(--font-title, 'Oswald', sans-serif); font-weight: 600; font-size: 1.05rem; margin: 18px 0 10px; }
+.act-list { display: grid; gap: 12px; }
+.act-card { display: grid; grid-template-columns: 56px 1fr auto; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 14px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.14); color: #fff; text-decoration: none; transition: border-color .2s, transform .2s; }
+.act-card:hover { border-color: rgba(0, 229, 153, 0.5); transform: translateY(-1px); }
+.act-card.is-active { border-color: rgba(0, 229, 153, 0.55); box-shadow: 0 0 0 1px rgba(0, 229, 153, 0.25) inset; }
+.act-card img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+.act-card img.is-product { border-radius: 10px; background: #fff; object-fit: contain; padding: 4px; }
+.act-body { display: grid; gap: 2px; font-size: 14px; color: #c9d4de; }
+.act-body strong { color: #fff; font-size: 15px; }
+.act-estado { color: #34d399; font-weight: 700; }
+.act-cta { font-weight: 800; color: #53c8f7; white-space: nowrap; }
+.act-empty { color: #c9d4de; }
+.act-empty a { color: #53c8f7; text-decoration: underline; }
+@media (max-width: 560px) {
+  .act-card { grid-template-columns: 48px 1fr; }
+  .act-card img { width: 48px; height: 48px; }
+  .act-cta { grid-column: 1 / -1; }
+}

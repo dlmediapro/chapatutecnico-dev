@@ -794,4 +794,7 @@
   }
 }
 
-
+
+/* Fase 1: aviso de retorno (por qué se pide el login) y pista de la demo */
+.auth-return-note { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); color: #d1fae5; font-size: 14px; font-weight: 600; }
+.auth-demo-hint { margin-top: 10px; font-size: 13px; color: #fde68a; }

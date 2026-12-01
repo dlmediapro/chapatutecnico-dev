@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Técnicos — Wireframe · Chapa Tu Técnico</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #e0e0e0;
+            display: flex;
+            justify-content: center;
+            padding: 20px 0;
+        }
+        .wf-screen {
+            width: 375px;
+            min-height: 667px;
+            background: #f5f5f5;
+            border: 2px dashed #ccc;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .wf-header {
+            background: #e8e8e8;
+            border-bottom: 1px dashed #ccc;
+            padding: 12px 16px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #444;
+            text-align: center;
+        }
+        .wf-nav {
+            background: #e8e8e8;
+            border-bottom: 1px dashed #ccc;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 14px;
+            color: #666;
+        }
+        .wf-content {
+            flex: 1;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .wf-input {
+            border: 1px dashed #ccc;
+            background: #fff;
+            padding: 12px;
+            font-size: 14px;
+            color: #999;
+            border-radius: 4px;
+        }
+        .wf-button {
+            background: #ccc;
+            border: 1px dashed #999;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #444;
+            text-align: center;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .wf-button-secondary {
+            background: transparent;
+            border: 1px dashed #999;
+            padding: 14px;
+            font-size: 16px;
+            color: #666;
+            text-align: center;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .wf-card {
+            background: #fff;
+            border: 1px dashed #ccc;
+            border-radius: 4px;
+            padding: 16px;
+        }
+        .wf-list-item {
+            background: #fff;
+            border: 1px dashed #ccc;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            color: #666;
+        }
+        .wf-list-item + .wf-list-item {
+            border-top: none;
+        }
+        .wf-tab-bar {
+            background: #e8e8e8;
+            border-top: 1px dashed #ccc;
+            padding: 8px 0;
+            display: flex;
+            justify-content: space-around;
+            margin-top: auto;
+        }
+        .wf-tab-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            font-size: 10px;
+            color: #888;
+        }
+        .wf-tab-item.active {
+            color: #444;
+        }
+        .wf-icon-placeholder {
+            width: 24px;
+            height: 24px;
+            background: #ddd;
+            border: 1px dashed #bbb;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        .wf-icon-placeholder.large {
+            width: 48px;
+            height: 48px;
+        }
+        .wf-text-placeholder {
+            background: #e0e0e0;
+            height: 12px;
+            border-radius: 2px;
+        }
+        .wf-text-placeholder.short { width: 40%; }
+        .wf-text-placeholder.medium { width: 70%; }
+        .wf-text-placeholder.full { width: 100%; }
+        .wf-divider {
+            border: none;
+            border-top: 1px dashed #ccc;
+            margin: 4px 0;
+        }
+        .wf-spacer {
+            height: 16px;
+        }
+        .wf-label {
+            font-size: 12px;
+            color: #888;
+            font-weight: 500;
+        }
+        .wf-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #444;
+        }
+        .wf-subtitle {
+            font-size: 14px;
+            color: #888;
+        }
+        .wf-footer {
+            font-size: 10px;
+            color: #aaa;
+            text-align: center;
+            padding: 8px;
+            border-top: 1px dashed #ddd;
+        }
+        a.wf-link {
+            color: inherit;
+            text-decoration: none;
+            display: contents;
+        }
+        a.wf-link:hover {
+            opacity: 0.7;
+        }
+        a.wf-link:active {
+            opacity: 0.5;
+        }
+        .wf-back {
+            font-size: 14px;
+            color: #666;
+            cursor: pointer;
+        }
+    
+        .wf-button.primary { background: #555; color: #fff; border-style: solid; }
+        .wf-button.alert { background: #bbb; border: 2px solid #444; }
+        .wf-row { display: flex; gap: 8px; align-items: center; }
+        .wf-row > * { flex: 1; }
+        .wf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .wf-chip { border: 1px dashed #999; border-radius: 999px; padding: 6px 10px; font-size: 12px; color: #555; text-align: center; background: #fff; }
+        .wf-chip.on { background: #555; color: #fff; border-style: solid; }
+        .wf-img { background: #ddd; border: 1px dashed #bbb; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #888; }
+        .wf-stepper { display: flex; gap: 4px; padding: 8px 12px; background: #eee; border-bottom: 1px dashed #ccc; }
+        .wf-step { flex: 1; text-align: center; font-size: 9px; color: #999; }
+        .wf-step b { display: block; margin: 0 auto 2px; width: 20px; height: 20px; line-height: 20px; border-radius: 50%; border: 1px dashed #999; font-size: 11px; }
+        .wf-step.done b { background: #999; color: #fff; border-style: solid; }
+        .wf-step.now { color: #333; font-weight: 700; }
+        .wf-step.now b { background: #333; color: #fff; border-style: solid; }
+        .wf-note { background: #fff8d6; border: 1px solid #e8d48a; border-radius: 4px; padding: 6px 8px; font-size: 11px; color: #6b5a12; }
+        .wf-note::before { content: "📝 "; }
+        .wf-price { font-size: 22px; font-weight: 700; color: #333; }
+        .wf-small { font-size: 12px; color: #777; }
+        .wf-strong { font-size: 14px; font-weight: 600; color: #444; }
+        .wf-topbar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: #e8e8e8; border-bottom: 1px dashed #ccc; font-size: 12px; color: #555; }
+        .wf-topbar .logo { font-weight: 700; color: #333; }
+        .wf-topbar .sos { margin-left: auto; border: 2px solid #444; border-radius: 4px; padding: 4px 6px; font-weight: 700; color: #333; }
+        .wf-tabs { display: flex; gap: 6px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <div class="wf-screen">
+        <div class="wf-topbar">
+            <a href="01-inicio.html" class="wf-link"><span class="logo">▣ CHAPA TU TÉCNICO</span></a>
+            <a href="17-emergencia.html" class="wf-link"><span class="sos">⚡ Emergencia 24/7</span></a>
+            <a href="15-login.html" class="wf-link"><span>👤 Iniciar sesión</span></a>
+            <a href="12-carrito.html" class="wf-link"><span>🛒 0</span></a>
+        </div>
+        <div class="wf-nav"><span>☰ Servicios · Técnicos · Tienda · Cobertura · Ayuda</span><span>🔍</span></div>
+        
+        <div class="wf-content">
+            <div class="wf-small">Inicio › Electricidad › Técnicos</div>
+            <div class="wf-title">Electricistas disponibles</div>
+            <div class="wf-tabs"><span class="wf-chip on">Surco</span><span class="wf-chip">Miraflores</span><span class="wf-chip">San Borja</span><span class="wf-chip">⚡ Disponible hoy</span></div>
+            <div class="wf-small">4 técnicos · ordenados por cercanía</div>
+            <a href="04-tecnico.html" class="wf-link">
+            <div class="wf-card">
+                <div class="wf-row"><div class="wf-img" style="height:56px;flex:0 0 56px">Foto</div><div><div class="wf-strong">Roberto Rojas ✔</div><div class="wf-small">★ 4.5 (267) · Surco · Miraflores</div><div class="wf-small">🟢 Disponible hoy</div></div></div>
+                <div class="wf-row" style="margin-top:8px"><div class="wf-strong">Desde S/ 80</div><a href="04-tecnico.html" class="wf-link"><div class="wf-button-secondary">Ver perfil</div></a></div>
+            </div></a>
+            
+            <div class="wf-card">
+                <div class="wf-row"><div class="wf-img" style="height:56px;flex:0 0 56px">Foto</div><div><div class="wf-strong">Ximena Gonzales ✔</div><div class="wf-small">★ 4.7 (321) · Surco</div><div class="wf-small">🟢 Disponible hoy</div></div></div>
+                <div class="wf-row" style="margin-top:8px"><div class="wf-strong">Desde S/ 90</div><a href="04-tecnico.html" class="wf-link"><div class="wf-button-secondary">Ver perfil</div></a></div>
+            </div>
+            
+            <div class="wf-card">
+                <div class="wf-row"><div class="wf-img" style="height:56px;flex:0 0 56px">Foto</div><div><div class="wf-strong">Carlos Paredes ✔</div><div class="wf-small">★ 4.6 (221) · San Borja</div><div class="wf-small">⏱ Mañana</div></div></div>
+                <div class="wf-row" style="margin-top:8px"><div class="wf-strong">Desde S/ 85</div><a href="04-tecnico.html" class="wf-link"><div class="wf-button-secondary">Ver perfil</div></a></div>
+            </div>
+            <div class="wf-note">Foto de perfil, no afiche publicitario. Estado con icono + texto (no solo color). Precio 'desde' = visita.</div>
+            <div class="wf-card"><div class="wf-small">¿No encuentras uno en tu distrito?</div><a href="17-emergencia.html" class="wf-link"><div class="wf-button-secondary">Avísame / WhatsApp 24/7</div></a></div>
+        </div>
+        <div class="wf-footer">Técnicos &mdash; UC-01 &mdash; <a href="INDEX.html">índice</a></div>
+    </div>
+</body>
+</html>
