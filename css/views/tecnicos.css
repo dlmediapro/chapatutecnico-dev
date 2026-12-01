@@ -596,6 +596,8 @@
 .filter-chip { min-height: 44px; }
 @media (max-width: 640px) {
   .tecnicos-search-row { flex-direction: column; align-items: stretch; }
+  /* En columna, la base de 320px se volvía alto: el buscador dejaba un vacío. */
+  .tecnicos-search-wrap { flex: 0 0 auto; }
   .tecnicos-select-wrap { justify-content: space-between; }
   .tecnico-avatar { width: 72px; height: 72px; }
   .tecnico-footer-row { flex-direction: column; align-items: stretch; gap: 14px; }

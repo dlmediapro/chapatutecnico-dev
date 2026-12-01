@@ -536,6 +536,12 @@
     align-items: flex-start;
   }
 
+  /* En columna, las bases de ancho se volvían alto y dejaban un vacío. */
+  .soporte-hero-text,
+  .soporte-search-box {
+    flex: 0 0 auto;
+  }
+
   .soporte-search-box {
     width: 100%;
     flex: 1 1 100%;
