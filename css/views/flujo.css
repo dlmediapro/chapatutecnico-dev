@@ -24,12 +24,12 @@
 .flow-step-num { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 14px; border: 2px solid #3b5068; color: #8aa0b6; background: var(--flow-bg); position: relative; z-index: 1; }
 .flow-step.is-done .flow-step-num { background: var(--flow-green); border-color: var(--flow-green); color: var(--color-on-primary, #062016); }
 .flow-step.is-current .flow-step-num { background: #fff; border-color: #fff; color: var(--flow-bg); box-shadow: 0 0 0 4px rgba(95, 208, 104, 0.4); }
-.flow-step-label { font-size: 12px; line-height: 1.25; color: #8aa0b6; font-weight: 600; }
+.flow-step-label { font-size: 13px; line-height: 1.25; color: #8aa0b6; font-weight: 600; }
 .flow-step.is-done .flow-step-label { color: #cbd5e1; }
 .flow-step.is-current .flow-step-label { color: #fff; font-weight: 800; }
 @media (max-width: 560px) {
   .flow-step-label { font-size: 0; }
-  .flow-step.is-current .flow-step-label { font-size: 12px; position: absolute; top: 38px; white-space: nowrap; }
+  .flow-step.is-current .flow-step-label { font-size: 13px; position: absolute; top: 38px; white-space: nowrap; }
   .flow-stepper { margin-bottom: 40px; }
 }
 

@@ -140,3 +140,20 @@ Detalle completo de cada caso: [use-cases.md](use-cases.md) · Todos los diagram
 | Footer en una fila en escritorio y en columnas en celular | `styles.css` | Proximidad (Gestalt) |
 | Se elimina `views.css` (244 KB sin uso) y la carpeta vacía `temp_pa3/` | — | Mantenibilidad |
 | Reglas del sistema documentadas | `DESIGN.md` §9 | Sustentación |
+
+## 12. Estado — Fase 4 implementada (01/12/2026): móvil y accesibilidad (WCAG 2.2 AA)
+
+Auditoría propia en el navegador (contraste calculado, nombres accesibles, etiquetas, alt, orden de títulos, tamaño de objetivos, texto mínimo y desborde) sobre 20 páginas, a 375 px y 320 px. Todas las correcciones viven en un bloque "Fase 4" al final de `styles.css`.
+
+| Criterio WCAG | Antes | Después |
+|---|---|---|
+| **1.4.10 Reflow** (sin scroll horizontal a 320 px) | Mi cuenta +174 px, Carrito +34, Técnicos +16, Inicio +12, Reserva +9, Tienda +8, Finalizado +7 | 0 px en las 20 páginas |
+| **1.4.3 Contraste** (4,5:1) | Precios blancos sobre naranja 3,7 · destacados rojos 3,6 · grises del carrito 1,9–3,0 · pista de login 1,2 · pestaña activa del login 1,0 · títulos de Cobertura 2,3 | Todo ≥ 4,5:1 (precios en blanco sobre fondo oscuro; rojo de texto `#ff8a6b` 6,9:1) |
+| **2.5.8 Tamaño del objetivo** | Búsqueda con zona táctil de 20 px, botones de 26–32 px, campos de Soporte de 18–21 px, migas de pan de 20 px | Objetivos de 44 × 44 px (token `--min-touch-target`) |
+| **Texto mínimo** | Etiquetas de 9–12,5 px en 15 componentes | 13 px como mínimo (`--fs-xs`) |
+| **2.4.1 Saltar bloques** | No había | Enlace "Saltar al contenido" en todas las páginas con header |
+| **2.4.7 Foco visible** | Solo enlaces, botones e inputs | También `select`, `textarea`, `summary` y `[tabindex]` |
+| **4.1.2 Nombre, función, valor** | Marcadores del mapa enfocables sin nombre; botón de emergencia compacto sin nombre | Marcadores decorativos (no enfocables); `aria-label` fijo |
+| **2.3.3 Movimiento** | Solo algunas animaciones respetaban `prefers-reduced-motion` | Regla global |
+
+**Límites honestos de esta auditoría:** no se pudo usar axe-core (el permiso para cargar scripts externos fue denegado), así que la medición es propia. Falta una prueba con lector de pantalla real (NVDA o VoiceOver), que es parte de la Fase 5.

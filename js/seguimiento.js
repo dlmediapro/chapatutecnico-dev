@@ -95,8 +95,8 @@
     L.control.zoom({ position: 'bottomright' }).addTo(map);
     var linea = L.polyline(ruta, { color: '#22c55e', weight: 5, opacity: 0.95 }).addTo(map);
     var icono = function (cls, html, size, anchor) { return L.divIcon({ className: 'custom-map-icon ' + cls, html: html, iconSize: size, iconAnchor: anchor }); };
-    L.marker(destino, { icon: icono('map-icon-dest', '<div class="dest-icon-inner"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></div>', [36, 36], [18, 32]) }).addTo(map);
-    L.marker(tecnico, { icon: icono('map-icon-tech', '<div class="tech-marker-wrapper"><div class="tech-name-pill">' + nombre + '</div><div class="tech-van-bubble"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20 8h-3V4H1v13h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zm-5 1v3H3V6h12v3zm-9 9c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm12 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm1-6h-3V9.5h2.5l2 2.5V12z"/></svg></div></div>', [80, 56], [40, 48]) }).addTo(map);
+    L.marker(destino, { keyboard: false, interactive: false, icon: icono('map-icon-dest', '<div class="dest-icon-inner"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></div>', [36, 36], [18, 32]) }).addTo(map);
+    L.marker(tecnico, { keyboard: false, interactive: false, icon: icono('map-icon-tech', '<div class="tech-marker-wrapper"><div class="tech-name-pill">' + nombre + '</div><div class="tech-van-bubble"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20 8h-3V4H1v13h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zm-5 1v3H3V6h12v3zm-9 9c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm12 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm1-6h-3V9.5h2.5l2 2.5V12z"/></svg></div></div>', [80, 56], [40, 48]) }).addTo(map);
     map.fitBounds(linea.getBounds(), { padding: [40, 40], maxZoom: 15 });
     setTimeout(function () { map.invalidateSize(); }, 200);
     window.addEventListener('resize', function () { map.invalidateSize(); });

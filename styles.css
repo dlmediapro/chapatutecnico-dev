@@ -17,3 +17,92 @@
 input,select,textarea{font:inherit}code{font-family:var(--font-body);font-weight:800;letter-spacing:.04em}
 /* Fase 3: footer en una sola fila en escritorio; se reacomoda en columnas en pantallas menores */
 .footer-container{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.3fr) auto auto;gap:32px 28px;align-items:start}.footer-container>*{min-width:0}@media (max-width:1180px){.footer-container{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}}@media (max-width:520px){.footer-container{grid-template-columns:1fr 1fr;text-align:left}.footer-container .payment-col,.footer-container .claim-col,.footer-container .brand-col{grid-column:1 / -1}}
+
+/* ==========================================================================
+   Fase 4 · Móvil y accesibilidad (WCAG 2.2 AA). Un solo bloque para sustentarlo.
+   "html body" sube la especificidad para ganarle a las hojas de cada vista.
+   ========================================================================== */
+
+/* 2.5.8 Tamaño del objetivo: todo lo que se toca mide al menos 44 × 44 px */
+html body .search-bar input{align-self:stretch;min-height:40px}
+html body .search-btn{min-width:44px;min-height:44px}
+html body .header-account{min-height:44px;justify-content:center}
+html body .icon-link{width:44px;height:44px;min-width:44px;min-height:44px}
+html body .tienda-search-pill-input,html body .cobertura-input,html body #faq-search-input{min-height:44px}
+html body .btn-search-mic{min-width:44px;min-height:44px}
+html body .tienda-sort-select{min-height:44px}
+html body #input-nombre,html body #input-email,html body #select-motivo,html body .support-form input,html body .support-form select,html body .support-form textarea{min-height:48px;padding:10px 14px;font-size:16px}
+html body .tooltip-btn{min-height:44px;display:inline-flex;align-items:center}
+html body .pay-copy button{min-height:44px}
+html body .carrito-breadcrumb-nav a,html body .tecnicos-breadcrumb a,html body .ck-crumbs a,html body .srv-breadcrumb a{min-height:44px;display:inline-flex;align-items:center}
+html body .auth-forgot-link,html body #btn-forgot-password{min-height:44px;display:inline-flex;align-items:center}
+html body .relacionado-title-link{display:inline-block;padding:6px 0}
+
+/* 1.4.4 / legibilidad: nada de texto informativo por debajo de 13 px */
+html body .topbar-text,html body .topbar-location{font-size:13px}
+html body .badge-verificado,html body .badge-status,html body .flow-badge,html body .badge-verificado-verde,
+html body .pay-option-sub,html body .badge-item-tipo,html body .tooltip-badge,html body .auth-badge-text,
+html body .chat-pill-badge,html body .srv-price-note,html body .badge-verified,html body .cart-item-unit-price,
+html body .item-total-label,html body .chat-header-status,html body .flow-small{font-size:13px}
+
+/* 1.4.3 Contraste mínimo 4,5:1 */
+html body .highlight-red{color:#ff8a6b}
+html body .highlight-orange{color:#ff8a6b}
+html body .pedido-sub-title{color:#ff8a6b}
+html body .cart-item-unit-price,html body .item-total-label{color:#a9b8c8}
+html body .auth-tab-text{color:#475569}
+html body .auth-role-tab.active .auth-tab-text,html body [aria-selected="true"] .auth-tab-text{color:#0a2941}
+html body .auth-demo-hint{color:#7c4a03;background:#fff7e0;border:1px solid #f5d08a;border-radius:10px;padding:8px 12px}
+html body .textarea-counter{color:#a9b8c8}
+html body .chat-header-status{color:#4ade80}
+/* Los precios eran texto blanco sobre naranja (3,7:1) y el naranja ahora es solo Emergencia */
+html body .tienda-price-badge,html body .relacionado-price-badge{background:transparent;color:#fff;font-family:var(--font-title);font-size:1.3rem;font-weight:600;padding:0}
+html body .btn-pedido-solicitar,html body .btn-chat-action{background:var(--color-primary);color:var(--color-on-primary)}
+
+/* 1.4.10 Reflow: sin desplazamiento horizontal en 320–375 px */
+@media (max-width:1024px){html body .carrito-layout-grid{grid-template-columns:minmax(0,1fr)}}
+html body .carrito-col-items,html body .carrito-col-summary,html body .account-tabs-container,html body .account-tabs-nav{min-width:0;max-width:100%}
+html body .footer .support-contact-link strong{overflow-wrap:anywhere}
+@media (max-width:640px){
+  html body .account-profile-card{grid-template-columns:1fr;justify-items:start;padding:20px}
+  html body .account-profile-actions{display:flex;flex-wrap:wrap;gap:10px;width:100%}
+  html body .account-profile-actions>*{flex:1 1 140px}
+  html body .account-tabs-nav{-webkit-overflow-scrolling:touch}
+  html body .account-tabs-nav .tab-btn{flex:0 0 auto;min-height:44px}
+}
+@media (max-width:560px){
+  html body .flow-step.is-current .flow-step-label{left:50%;transform:translateX(-50%)}
+  html body .flow-step:first-child.is-current .flow-step-label{left:0;transform:none}
+  html body .flow-step:last-child.is-current .flow-step-label{left:auto;right:0;transform:none}
+}
+
+/* 2.4.7 Foco visible en todos los controles (no solo enlaces y botones) */
+html body select:focus-visible,html body textarea:focus-visible,html body summary:focus-visible,html body [tabindex]:focus-visible{outline:3px solid var(--color-primary);outline-offset:2px}
+
+/* 2.3.3 Movimiento reducido: sin animaciones para quien lo pide */
+@media (prefers-reduced-motion:reduce){html body *,html body *::before,html body *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Atribución del mapa legible */
+html body .leaflet-control-attribution{font-size:12px!important;background:rgba(6,24,41,.92)!important;color:#e2e8f0!important}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:10001;padding:12px 18px;border-radius:10px;background:#fff;color:#061b2e;font-weight:800;text-decoration:none;transition:top .15s}.skip-link:focus{top:12px;outline:3px solid var(--color-primary)}#main-content:focus{outline:none}
+/* Fase 4 · segunda pasada: reglas que perdían frente a selectores más específicos y fondos claros */
+html body .highlight-red,html body .highlight-orange{color:#ff8a6b!important}
+html body .pedido-sub-title{color:#c2410c!important}
+html body .auth-role-tab.active .auth-tab-text,html body .auth-role-tab[aria-selected="true"] .auth-tab-text{color:#fff}
+html body .auth-divider-text{color:#5b6b80}
+html body .cross-sell-brand{color:#a9b8c8;font-size:13px}html body .cross-sell-kicker,html body .cross-sell-stock-badge,html body .badge-tag-free,html body .active-order-chip,html body .hero-card-overlay p{font-size:13px}
+html body .btn-change-avatar{width:44px;height:44px;background:var(--color-surface-2);border:2px solid #fff;color:#fff}
+html body .tienda-card-title-link,html body .relacionado-title-link{display:flex;align-items:center;min-height:44px}
+html body #input-producto-qty,html body .btn-qty-ctrl{min-height:44px;min-width:44px}
+html body .btn-regresar,html body .link-seguir-comprando,html body .link-cross-sell-all{min-height:44px;display:inline-flex;align-items:center}
+html body .btn-distrito-consultar,html body .btn-pedido-solicitar{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+html body .summary-row-label{color:#c9d4de}html body .summary-total-igv,html body .btn-cupon-submit,html body .payment-logos-label{font-size:13px}html body .summary-total-igv{color:#a9b8c8}html body .active-order-chip{min-height:44px;display:inline-flex;align-items:center}html body .cart-item-unit-price span{color:#c9d4de}
+html body .benefit-item p{font-size:14px;font-style:normal}html body .leyenda-item span,html body .leyenda-hint span,html body .leyenda-hint{font-size:13px}
+html body .tech-rating,html body .tech-response-time,html body .fieldset-legend-hint,html body .chat-tech-sub,html body .summary-card-badge,html body .tech-msg-time,html body .user-msg-time,html body .tecnico-tag-distrito,html body .tecnico-precio-label,html body .pay-demo-note,html body .tp-chip{font-size:13px}
+html body .payment-logos-label{color:#c9d4de}
+html body .field-label-hint,html body .field-instruction-text,html body .textarea-counter,html body .photo-counter-pill,html body .cotizacion-tag-urgencia,html body .cotizacion-precio-label,html body .cotizacion-precio-nota,html body .tp-review .flow-small,html body .cart-item-unit-price{font-size:13px}
+html body .flow-timeline li,html body .dropzone-sub,html body .urgency-card-desc{font-size:13px}
+/* Fase 4 · reflow a 320 px (WCAG 1.4.10) */
+@media (max-width:360px){html body .container{padding-left:12px;padding-right:12px}html body .offers{padding-inline:4px;gap:4px}html body .offers .carousel-arrow{min-width:36px;padding:4px;font-size:20px}html body .cart-item-card{grid-template-columns:64px minmax(0,1fr);gap:12px;padding:14px}html body .cart-item-card>*{min-width:0}html body .cart-item-info,html body .cart-item-actions{min-width:0;max-width:100%}html body .cart-item-actions{grid-column:1 / -1}html body .pay-options{grid-template-columns:repeat(2,minmax(0,1fr))}html body .pay-option-card{padding:10px;gap:8px;font-size:14px}html body .flow-main{padding-left:10px;padding-right:10px}html body .flow-card{padding:16px}html body .cupon-input-wrap{flex-wrap:wrap}html body .link-cross-sell-all{white-space:normal}}
+@media (max-width:360px){html body .tecnicos-container{padding-left:12px;padding-right:12px}html body .tecnicos-filter-box{padding:12px}html body .tecnicos-select-wrap,html body .tecnicos-search-wrap{min-width:0;width:100%}html body .tecnicos-select{min-width:0;flex:1}}
+@media (max-width:640px){html body .account-profile-actions{flex-direction:row}html body .account-profile-actions>*{flex:1 1 140px;min-height:48px;height:auto}}html body .badge-item-tipo{display:none}

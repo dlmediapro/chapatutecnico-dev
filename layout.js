@@ -42,6 +42,7 @@
   var navDot = '<span class="nav-dot" aria-hidden="true">•</span>';
 
   var header =
+    '<a class="skip-link" href="#main-content">Saltar al contenido</a>' +
     '<div class="topbar"><div class="container topbar-container">' +
       '<div class="topbar-left" aria-hidden="true"></div>' +
       '<p class="topbar-text">Atención 24/7 · Cobertura en Lima Metropolitana</p>' +
@@ -175,6 +176,19 @@
       pixelScriptFooter.defer = true;
       document.head.appendChild(pixelScriptFooter);
     }
+  }
+
+  // Accesibilidad: el enlace "Saltar al contenido" necesita un destino en todas las páginas.
+  if (part === 'header') {
+    var asegurarMain = function () {
+      if (!document.getElementById('main-content')) {
+        var m = document.querySelector('main');
+        if (m) m.id = 'main-content';
+      }
+      var mc = document.getElementById('main-content');
+      if (mc && !mc.hasAttribute('tabindex')) mc.setAttribute('tabindex', '-1');
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', asegurarMain); else asegurarMain();
   }
 
   // FASE 3: Delegación a auth.js para sincronización de estados
